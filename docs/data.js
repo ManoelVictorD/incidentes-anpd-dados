@@ -83,14 +83,6 @@ window.INCIDENTES_ANPD = {
       "decisoes": 4
     },
     {
-      "setor": "telecomunicacoes",
-      "decisoes": 1
-    },
-    {
-      "setor": "previdência social",
-      "decisoes": 1
-    },
-    {
       "setor": "administração municipal",
       "decisoes": 1
     },
@@ -99,15 +91,23 @@ window.INCIDENTES_ANPD = {
       "decisoes": 1
     },
     {
-      "setor": "plataforma digital",
-      "decisoes": 1
-    },
-    {
       "setor": "educação",
       "decisoes": 1
     },
     {
       "setor": "meio ambiente",
+      "decisoes": 1
+    },
+    {
+      "setor": "plataforma digital",
+      "decisoes": 1
+    },
+    {
+      "setor": "previdência social",
+      "decisoes": 1
+    },
+    {
+      "setor": "telecomunicacoes",
       "decisoes": 1
     }
   ],

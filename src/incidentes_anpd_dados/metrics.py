@@ -77,7 +77,7 @@ def calcular_metricas() -> dict:
     setores = (
         decisoes.group_by("setor")
         .len()
-        .sort("len", descending=True)
+        .sort(["len", "setor"], descending=[True, False])
         .rename({"len": "decisoes"})
         .to_dicts()
     )

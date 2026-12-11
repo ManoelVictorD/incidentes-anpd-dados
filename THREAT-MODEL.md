@@ -64,6 +64,43 @@ não se aplica, exceto onde indicado.
 - **A50 (security.txt):** `docs/.well-known/security.txt` (RFC 9116)
   publicado junto com o dashboard.
 
+## Mapa OWASP Top 10:2025 (A30)
+
+Auditoria mapeada à lista vigente (web). A lista de API (OWASP API Security
+Top 10:2023) não se aplica — não há API neste projeto.
+
+| OWASP 2025 | Aplicabilidade | Controle neste projeto |
+|---|---|---|
+| A01 Broken Access Control | N/A — sem login, sem dado de usuário; o único acesso é o push, protegido por branch protection + CI verde | A15, A40 |
+| A02 Security Misconfiguration | CSP via meta (sem `unsafe-inline`/`unsafe-eval`, sem `frame-ancestors`); zero dependência externa; sem `http://` | A6, A7, A39 |
+| A03 Software Supply Chain Failures | Actions por SHA + `actions.lock` + zizmor; `pip-audit`; Dependabot; Socket.dev; SBOM CycloneDX | A2, A4, A17, A25, A34, A36, A47 |
+| A04 Cryptographic Failures | Só HTTPS; nenhum segredo no código; nenhum dado sensível armazenado | A1, A6 |
+| A05 Injection | Sem entrada de usuário; SQL fixo no DuckDB; todo texto de CSV é escapado antes de renderizar (`html.escape` no relatório; `esc()` no dashboard) | A3, A5, A9, A19 |
+| A06 Insecure Design | Modelo de ameaças (este documento); dado não-verificável separado em `a_verificar.csv`; divergências registradas, nunca ajustadas | A10, A22 |
+| A07 Authentication Failures | N/A — sem autenticação de usuário; conta do operador com passkey/WebAuthn | A40 |
+| A08 Software or Data Integrity Failures | Dataset versionado em Git; CI reconstrói `metricas.json` e compara com o commitado; notebook executado do zero | A8, A22 |
+| A09 Security Logging and Alerting Failures | Alertas do GitHub (Dependabot, code scanning, secret scanning) + CI semanal agendado | A4, A28 |
+| A10 Mishandling of Exceptional Conditions | Nunca falha aberto: validação de contrato reprova o build (exit ≠ 0); divergência DuckDB × Polars reprova o build; `diff` de `metricas.json` reprova o CI — nunca se publica dado parcial | A10, A22 |
+
+## Teste adversário (A21) — 11/12/2026
+
+Vetores tentados antes do deploy público, com o resultado de cada um:
+
+| Vetor | Resultado |
+|---|---|
+| XSS via valor de CSV renderizado no relatório HTML | Bloqueado — todo texto passa por `html.escape` (`report.py`); teste `test_report.py` injeta `<script>` no dado e confirma o escape |
+| XSS via valor de CSV renderizado no dashboard (`innerHTML`) | Bloqueado — toda string interpolada passa por `esc()` (`docs/app.js`); KPIs usam `textContent`; verificado por leitura do código em 11/12/2026 |
+| `<SCRIPT>` em maiúsculas contornando o teste de "sem script" | Bloqueado — o teste usa regex com `re.IGNORECASE` (correção que fechou o alerta CodeQL `py/bad-tag-filter` em 11/12/2026) |
+| Framing/clickjacking do dashboard | Bloqueado — frame-buster na primeira linha de `docs/app.js`; `frame-ancestors` nunca na meta CSP |
+| DAST contra o site ao vivo (OWASP ZAP baseline) | 0 FAIL-NEW, 10 WARN-NEW, 58 PASS (run 48724510490, 11/12/2026); os 10 avisos são headers que o GitHub Pages não permite configurar (HSTS, anti-clickjacking, X-Content-Type-Options, Permissions-Policy, COEP) — compensados por CSP via meta + frame-buster, registrados em A7 |
+| Injeção de SQL no DuckDB | N/A — nenhuma entrada externa chega ao SQL; as queries são fixas e o cross-check DuckDB × Polars reprovaria divergência |
+| Path traversal em caminho de arquivo | N/A — nenhum caminho vem de entrada externa; scripts leem só caminhos fixos dentro do repo |
+| Texto não confiável no CI (issue/PR → shell/agente) | Bloqueado — nenhum workflow passa `github.event.*` para `run:`; `persist-credentials: false` em todos os checkouts; sem `pull_request_target` |
+| Supply-chain (tag movida, action comprometida) | Bloqueado — actions por SHA + `actions.lock` verificado em CI + zizmor verde |
+| Dado bruto adulterado no repo | Detectado — CI reconstrói `metricas.json` e compara com o commitado (`diff` reprova); histórico Git imutável |
+
+Nenhum vetor burlado. Nenhuma correção pendente deste teste.
+
 ## Exceções
 
 Nenhuma. Nenhum item obrigatório está em NÃO PASSA.

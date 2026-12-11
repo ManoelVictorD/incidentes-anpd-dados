@@ -31,3 +31,18 @@ def test_relatorio_sem_link_quebrado_interno(report_html):
     assert relativos, "relatório sem links relativos — esperado ao menos fontes/metodologia"
     for href in relativos:
         assert ".." in href or href.endswith(".html"), href
+
+
+def test_relatorio_escapa_payload_xss(metricas):
+    """Teste adversário (A21): payload injetado num texto do dataset tem que
+    sair escapado no HTML — nunca como tag executável."""
+    from incidentes_anpd_dados.report import gerar_relatorio
+
+    payload = '<script>alert(1)</script><img src=x onerror=alert(2)>'
+    m = dict(metricas)
+    m["avisos"] = [payload]
+    saida = gerar_relatorio(m)
+    assert payload not in saida
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in saida
+    assert "&lt;img src=x onerror=alert(2)&gt;" in saida
+    assert "<script" not in saida.lower()

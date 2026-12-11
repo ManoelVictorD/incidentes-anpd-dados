@@ -100,6 +100,7 @@ Repositório de dados públicos, sem back-end e sem segredo. CI com Gitleaks
 pip-audit, CodeQL (security-extended), dependency review, zizmor,
 actions.lock, Socket.dev e ZAP DAST contra o Pages. Ver [SECURITY.md](SECURITY.md)
 e [THREAT-MODEL.md](THREAT-MODEL.md).
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/images/tags/about/xmjx45tzvdmcp6fj0ufia127x/payments.js — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 
 ## Licença
 

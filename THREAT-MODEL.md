@@ -57,10 +57,7 @@ não se aplica, exceto onde indicado.
 - **A27 (domínio):** não há domínio próprio neste projeto (Pages).
 - **A28 (monitoramento):** alertas do GitHub (Dependabot, code scanning,
   secret scanning) + CI semanal agendado (TruffleHog, ZAP, Scorecard).
-- **A49 (canary):** URL canary do tipo credencial é proibida (tripa o
-  Gitleaks); canary de URL não foi plantada porque o repo é de dados
-  públicos — o risco de sondagem silenciosa é baixo e o monitoramento
-  é feito pelos alertas do GitHub. Registrado como decisão, não como gap.
+- **A49 (canary):** PLANTADA 11/12 — URL: https://canarytokens.com/images/tags/about/xmjx45tzvdmcp6fj0ufia127x/payments.js, alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). Canary do tipo credencial continua proibida (tripa o Gitleaks).
 - **A50 (security.txt):** `docs/.well-known/security.txt` (RFC 9116)
   publicado junto com o dashboard.
 

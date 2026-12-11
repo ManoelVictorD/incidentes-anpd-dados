@@ -25,7 +25,7 @@ def test_dashboard_csp_e_frame_buster(dashboard_html):
     assert "unsafe-inline" not in dashboard_html
     app_js = (REPO_ROOT / "docs" / "app.js").read_text(encoding="utf-8")
     assert "window.top !== window.self" in app_js  # frame-buster em arquivo externo (A7/A39)
-    scripts = re.findall(r"<script[^>]*>", dashboard_html)
+    scripts = re.findall(r"<script[^>]*>", dashboard_html, flags=re.IGNORECASE)
     assert len(scripts) == 2  # data.js + app.js, ambos locais
     assert not any("src=\"http" in s for s in scripts)
     assert not any("src='http" in s for s in scripts)

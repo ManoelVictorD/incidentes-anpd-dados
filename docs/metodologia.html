@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'none'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Metodologia — Incidentes na ANPD</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+<p class="kicker">Incidentes na ANPD · Metodologia</p>
+<h1>Como os dados foram coletados, validados e calculados</h1>
+</div></header>
+<main class="wrap">
+<section class="aba ativa" style="display:block">
+<h2>1. Princípios</h2>
+<ul>
+<li><strong>Nenhum número sem fonte pública citada com data.</strong> Cada linha dos CSVs brutos tem um <code>fonte_id</code> registrado em <code>data/raw/fontes.csv</code>.</li>
+<li><strong>Número sem fonte vai para <code>a_verificar.csv</code> e não é usado como fato</strong> — em nenhum gráfico, tabela ou texto.</li>
+<li><strong>Divergência entre fontes oficiais é registrada, nunca ajustada</strong> para fechar a conta.</li>
+<li><strong>2026 é parcial</strong> (janeiro a setembro) e é marcado como parcial em todo lugar onde aparece.</li>
+</ul>
+<h2>2. Camadas (medallion)</h2>
+<ul>
+<li><strong>Bronze — <code>data/raw/</code>:</strong> transcrições fiéis das fontes, versionadas. O build nunca altera esses arquivos.</li>
+<li><strong>Silver — DuckDB (<code>data/processed/incidentes.duckdb</code>):</strong> CSVs validados e tipados; views SQL de crescimento anual e de sanções por artigo.</li>
+<li><strong>Gold — <code>data/processed/metricas.json</code>:</strong> as métricas que alimentam o relatório, o dashboard e o notebook.</li>
+</ul>
+<h2>3. Validação (antes de qualquer cálculo)</h2>
+<p><code>src/incidentes_anpd_dados/validate.py</code> confere: manifesto (linhas por arquivo), colunas obrigatórias, ausência de nulos e de vazios, anos em 2021–2026, 2026 marcado como parcial, datas no formato YYYY-MM, multas ≥ 0, URLs em HTTPS e <code>fonte_id</code> registrado. Se qualquer regra falhar, o build para — dado ruim nunca vira gráfico.</p>
+<h2>4. Cálculos</h2>
+<ul>
+<li><strong>Crescimento:</strong> (novo ÷ antigo − 1) × 100, com 2 casas decimais.</li>
+<li><strong>CAGR 2021–2025:</strong> (395 ÷ 186)^(1/4) − 1 = 20,73% ao ano.</li>
+<li><strong>Artigos mais sancionados:</strong> contagem de menções na coluna <code>infracoes</code> das 10 decisões com sanção (o arquivamento não conta).</li>
+<li><strong>Multas:</strong> soma das 2 multas com valor &gt; 0 (R$ 14.400 + R$ 153.769.671,33 = R$ 153.784.071,33).</li>
+<li><strong>Tempo médio de decisão em 2024 (609 dias):</strong> valor publicado pela Futture.ai — registrado como <code>valor_publicado</code>, nunca recalculado a partir de dado que não temos.</li>
+</ul>
+<h2>5. Verificação cruzada (dois motores)</h2>
+<p><code>scripts/analyze.py</code> calcula as mesmas agregações em DuckDB (SQL) e em Polars e compara. Se os motores divergirem, o script falha e nada vai para o relatório. Os testes (<code>pytest</code>) conferem cada número publicado contra o dado bruto.</p>
+<h2>6. Limitações conhecidas</h2>
+<ul>
+<li>Não há série mensal de comunicados em 2026 publicada pela ANPD — a análise "por mês" fica limitada ao parcial jan–set agregado.</li>
+<li>Não há série por setor ou por tipo de incidente com valores anuais — só afirmações qualitativas (ver <code>a_verificar.csv</code>).</li>
+<li>A soma da série (1.967) diverge em 3 comunicados do total declarado no Balanço 6 anos (1.964) — registrado como achado de qualidade de dados.</li>
+<li>As decisões sancionadoras são 11 decisões de 1ª instância publicadas; processos com recurso pendente podem mudar de resultado.</li>
+</ul>
+<h2>7. Reprodução</h2>
+<p><code>python scripts/build_dataset.py</code> → <code>python scripts/analyze.py</code> → <code>python scripts/render_report.py</code> → <code>python scripts/render_dashboard.py</code> → <code>python scripts/make_notebook.py</code> → executar o notebook com <code>jupyter nbconvert --to notebook --execute</code>. Testes: <code>pytest</code>.</p>
+<p><a href="index.html">← Voltar ao dashboard</a> · <a href="fontes.html">Fontes</a></p>
+</section>
+</main>
+<footer><div class="wrap"><p>incidentes-anpd-dados · Licença MIT · Conteúdo educativo, não é parecer jurídico.</p></div></footer>
+</body>
+</html>

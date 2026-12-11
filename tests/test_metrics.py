@@ -1,0 +1,57 @@
+"""Testes das métricas — cada número publicado é conferido contra o dado bruto."""
+from __future__ import annotations
+
+
+def test_totais_da_serie(metricas):
+    assert metricas["total_anos_fechados_2021_2025"] == 1544  # 186+275+352+336+395
+    assert metricas["total_serie_com_parcial_2026"] == 1967  # + 423
+    assert metricas["total_declarado_balanco_6_anos"] == 1964
+    assert metricas["divergencia_soma_vs_declarado"] == 3
+    assert metricas["serie_anual"][0] == {"ano": 2021, "comunicados": 186, "periodo": "ano fechado"}
+    assert metricas["serie_anual"][-1] == {"ano": 2026, "comunicados": 423, "periodo": "jan-set"}
+
+
+def test_crescimentos_publicados(metricas):
+    # +112,37% de 2021 a 2025; CAGR 20,73% a.a.; +31,78% jan–set 2026.
+    assert metricas["crescimento_2021_2025_pct"] == 112.37
+    assert metricas["cagr_2021_2025_pct"] == 20.72
+    assert metricas["jan_set_2025"] == 321
+    assert metricas["jan_set_2026"] == 423
+    assert metricas["crescimento_jan_set_2026_pct"] == 31.78
+
+
+def test_decisoes(metricas):
+    assert metricas["decisoes_total"] == 11
+    assert metricas["decisoes_publicas"] == 9
+    assert metricas["decisoes_privadas"] == 2
+    assert metricas["decisoes_com_sancao"] == 10
+    assert metricas["decisoes_arquivadas"] == 1
+    assert metricas["decisoes_nascidas_de_incidente"] == 7
+
+
+def test_multas(metricas):
+    assert metricas["multas_quantidade"] == 2
+    assert metricas["multas_total_brl"] == 153784071.33  # 14.400 + 153.769.671,33
+    assert metricas["maior_multa_brl"] == 153769671.33
+    assert metricas["menor_multa_brl"] == 14400.0
+
+
+def test_artigos_mais_sancionados(metricas):
+    artigos = {a["artigo"]: a["decisoes"] for a in metricas["artigos_mais_sancionados"]}
+    assert artigos["art. 48 (comunicar incidente)"] == 6
+    assert artigos["art. 49 (segurança e boas práticas)"] == 4
+    assert artigos["art. 38 (RIPD)"] == 3
+
+
+def test_requerimentos_e_medidas(metricas):
+    assert metricas["requerimentos_2025_total"] == 12701
+    assert metricas["requerimentos_2026_jan_ago"] == 9548
+    assert metricas["medidas_preventivas_total"] == 6
+    assert metricas["tempo_medio_decisao_2024_dias"]["valor_publicado"] == 609
+
+
+def test_avisos_registram_o_que_nao_se_afirma(metricas):
+    texto = " ".join(metricas["avisos"])
+    assert "971" in texto
+    assert "PARCIAL" in texto
+    assert "1.967" in texto or "1967" in texto

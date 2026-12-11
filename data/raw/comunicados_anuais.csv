@@ -1,0 +1,7 @@
+ano,comunicados,periodo,fonte_id,observacao
+2021,186,ano fechado,rcm3,"Série canônica do 3º RCM (ANPD, 12/2025); mesmo valor no 1º RCM."
+2022,275,ano fechado,rcm3,"Série canônica do 3º RCM (ANPD, 12/2025). Variante: 287 no 1º RCM (2023) — ver a_verificar.csv."
+2023,352,ano fechado,rcm3,"Série canônica do 3º RCM (ANPD, 12/2025)."
+2024,336,ano fechado,rcm3,"Série canônica do 3º RCM (ANPD, 12/2025). Variante: 333 em outra fonte oficial — ver a_verificar.csv."
+2025,395,ano fechado,balanco6,"Balanço ANPD 6 anos (05/11/2026). Variante: 362 em outra fonte oficial — ver a_verificar.csv."
+2026,423,jan-set,balanco6,"PARCIAL: janeiro a setembro de 2026 (Balanço ANPD 6 anos). O ano fechado ainda não foi publicado — ver a_verificar.csv."

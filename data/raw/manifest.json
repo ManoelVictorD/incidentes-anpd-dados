@@ -1,0 +1,105 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "comunicados_anuais.csv",
+      "colunas": [
+        "ano",
+        "comunicados",
+        "periodo",
+        "fonte_id",
+        "observacao"
+      ],
+      "descricao": "Série anual de comunicados de incidente de segurança recebidos pela ANPD (2021–2026, 2026 parcial jan–set).",
+      "linhas": 6
+    },
+    {
+      "arquivo": "comunicados_periodo_2026.csv",
+      "colunas": [
+        "periodo",
+        "comunicados",
+        "fonte_id",
+        "observacao"
+      ],
+      "descricao": "Comparativo janeiro–setembro: 2025 vs 2026.",
+      "linhas": 2
+    },
+    {
+      "arquivo": "decisoes_sancionadoras.csv",
+      "colunas": [
+        "agente",
+        "data_decisao",
+        "mes_ano",
+        "tipo_agente",
+        "setor",
+        "infracoes",
+        "sancao",
+        "multa_brl",
+        "nasceu_de_incidente",
+        "fonte_id",
+        "observacao"
+      ],
+      "descricao": "As 11 decisões de 1ª instância em processos sancionadores da ANPD (jul/2023–out/2026).",
+      "linhas": 11
+    },
+    {
+      "arquivo": "medidas_preventivas.csv",
+      "colunas": [
+        "alvo",
+        "data_medida",
+        "medida",
+        "detalhe",
+        "fonte_id",
+        "observacao"
+      ],
+      "descricao": "Medidas preventivas da ANPD contra plataformas (jul/2024–ago/2026).",
+      "linhas": 6
+    },
+    {
+      "arquivo": "requerimentos_titulares.csv",
+      "colunas": [
+        "periodo",
+        "requerimentos",
+        "fonte_id",
+        "observacao"
+      ],
+      "descricao": "Requerimentos de titulares e denúncias recebidos pela ANPD.",
+      "linhas": 4
+    },
+    {
+      "arquivo": "a_verificar.csv",
+      "colunas": [
+        "item",
+        "alegacao",
+        "status",
+        "fonte_consultada",
+        "observacao"
+      ],
+      "descricao": "Números alegados sem fonte pública e divergências entre fontes oficiais. Nada aqui é usado como fato na análise.",
+      "linhas": 10
+    },
+    {
+      "arquivo": "fontes.csv",
+      "colunas": [
+        "fonte_id",
+        "titulo",
+        "editor",
+        "url",
+        "data_publicacao",
+        "data_acesso",
+        "tipo"
+      ],
+      "descricao": "Registro de todas as fontes, com URL e data de acesso.",
+      "linhas": 6
+    }
+  ],
+  "dataset": "incidentes-anpd-dados",
+  "gerado_em": "2026-12-11",
+  "licenca_dados": "Dados públicos da ANPD e de análises que os citam; ver data/raw/fontes.csv. Os arquivos CSV são transcrições fiéis das fontes citadas, com divergências registradas em a_verificar.csv.",
+  "regras": [
+    "Nenhum número entra na análise sem fonte pública citada com data.",
+    "Número sem fonte vai para a_verificar.csv e NÃO é usado como fato.",
+    "Divergência entre fontes oficiais é registrada, nunca ajustada para fechar a conta.",
+    "2026 é parcial (jan–set) e sempre marcado como parcial em todo gráfico, tabela e texto."
+  ],
+  "versao": "1.0.0"
+}

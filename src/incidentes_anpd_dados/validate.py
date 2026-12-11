@@ -1,0 +1,167 @@
+"""Validação dos dados brutos (camada Bronze → Silver).
+
+Regras (nunca quebram por dado ruim — baseline A10):
+- todo arquivo do manifesto existe e tem as colunas declaradas;
+- nenhum campo obrigatório é nulo ou vazio;
+- ano é inteiro entre 2021 e 2026; comunicados é inteiro >= 0;
+- multa_brl é número >= 0; data_decisao é YYYY-MM;
+- a_verificar.csv nunca é usado como fato (quem o lê como fonte de
+  número recebe erro — é um registro de pendências, não um dataset).
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import polars as pl
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+RAW = REPO_ROOT / "data" / "raw"
+
+OBRIGATORIOS = {
+    "comunicados_anuais.csv": ["ano", "comunicados", "periodo", "fonte_id"],
+    "comunicados_periodo_2026.csv": ["periodo", "comunicados", "fonte_id"],
+    "decisoes_sancionadoras.csv": [
+        "agente", "data_decisao", "tipo_agente", "setor",
+        "infracoes", "sancao", "multa_brl", "nasceu_de_incidente", "fonte_id",
+    ],
+    "medidas_preventivas.csv": ["alvo", "data_medida", "medida", "fonte_id"],
+    "requerimentos_titulares.csv": ["periodo", "requerimentos", "fonte_id"],
+    "a_verificar.csv": ["item", "alegacao", "status", "fonte_consultada"],
+    "fontes.csv": ["fonte_id", "titulo", "editor", "url", "data_publicacao", "data_acesso"],
+}
+
+DATA_DECISAO_RE = re.compile(r"^\d{4}-\d{2}$")
+
+
+class ErroValidacao(ValueError):
+    """Dado bruto fora do contrato — o build para, nunca segue com dado ruim."""
+
+
+def carregar_csv(nome: str) -> pl.DataFrame:
+    caminho = RAW / nome
+    if not caminho.exists():
+        raise ErroValidacao(f"arquivo ausente: {nome}")
+    try:
+        return pl.read_csv(caminho, infer_schema_length=0)
+    except Exception as exc:  # dado malformado não vira crash obscuro (A10)
+        raise ErroValidacao(f"{nome}: CSV malformado ou ilegível: {exc}") from exc
+
+
+def validar_colunas(nome: str, df: pl.DataFrame) -> list[str]:
+    erros = []
+    for coluna in OBRIGATORIOS[nome]:
+        if coluna not in df.columns:
+            erros.append(f"{nome}: coluna obrigatória ausente: {coluna}")
+    return erros
+
+
+def validar_nulos(nome: str, df: pl.DataFrame) -> list[str]:
+    erros = []
+    for coluna in OBRIGATORIOS[nome]:
+        if coluna not in df.columns:
+            continue
+        serie = df[coluna]
+        if serie.null_count() > 0:
+            erros.append(f"{nome}: coluna {coluna} tem {serie.null_count()} valor(es) nulo(s)")
+        if serie.dtype == pl.String:
+            vazios = serie.str.strip_chars().eq("").sum()
+            if vazios:
+                erros.append(f"{nome}: coluna {coluna} tem {vazios} valor(es) vazio(s)")
+    return erros
+
+
+def validar_comunicados_anuais(df: pl.DataFrame) -> list[str]:
+    erros = []
+    anos = df["ano"].cast(pl.Int64, strict=False)
+    if anos.is_null().any():
+        erros.append("comunicados_anuais.csv: ano não-inteiro")
+    else:
+        if anos.min() < 2021 or anos.max() > 2026:
+            erros.append("comunicados_anuais.csv: ano fora de 2021–2026")
+        if anos.is_duplicated().any():
+            erros.append("comunicados_anuais.csv: ano duplicado")
+    valores = df["comunicados"].cast(pl.Int64, strict=False)
+    if valores.is_null().any() or (valores < 0).any():
+        erros.append("comunicados_anuais.csv: comunicados inválido (não-inteiro ou negativo)")
+    periodos = set(df["periodo"].to_list())
+    if not periodos <= {"ano fechado", "jan-set"}:
+        erros.append(f"comunicados_anuais.csv: periodo inesperado: {sorted(periodos)}")
+    if "2026" not in [str(a) for a in df["ano"].to_list()]:
+        erros.append("comunicados_anuais.csv: falta o ano 2026")
+    linha_2026 = df.filter(pl.col("ano") == "2026")
+    if len(linha_2026) == 1 and linha_2026["periodo"][0] != "jan-set":
+        erros.append("comunicados_anuais.csv: 2026 tem que estar marcado como parcial (jan-set)")
+    return erros
+
+
+def validar_decisoes(df: pl.DataFrame) -> list[str]:
+    erros = []
+    for valor in df["data_decisao"].to_list():
+        if not DATA_DECISAO_RE.match(str(valor)):
+            erros.append(f"decisoes_sancionadoras.csv: data_decisao fora do formato YYYY-MM: {valor}")
+    tipos = set(df["tipo_agente"].to_list())
+    if not tipos <= {"pública", "privada"}:
+        erros.append(f"decisoes_sancionadoras.csv: tipo_agente inesperado: {sorted(tipos)}")
+    multas = df["multa_brl"].cast(pl.Float64, strict=False)
+    if multas.is_null().any() or (multas < 0).any():
+        erros.append("decisoes_sancionadoras.csv: multa_brl inválida")
+    nasceu = set(df["nasceu_de_incidente"].to_list())
+    if not nasceu <= {"sim", "não"}:
+        erros.append(f"decisoes_sancionadoras.csv: nasceu_de_incidente inesperado: {sorted(nasceu)}")
+    return erros
+
+
+def validar_fontes(df: pl.DataFrame, usados: set[str]) -> list[str]:
+    erros = []
+    if df["fonte_id"].is_duplicated().any():
+        erros.append("fontes.csv: fonte_id duplicado")
+    declaradas = set(df["fonte_id"].to_list())
+    for fonte in sorted(usados - declaradas):
+        erros.append(f"fonte_id usado nos dados mas ausente em fontes.csv: {fonte}")
+    for url in df["url"].to_list():
+        if not str(url).startswith("https://"):
+            erros.append(f"fontes.csv: URL fora de HTTPS: {url}")
+    return erros
+
+
+def validar_tudo() -> list[str]:
+    """Valida todos os arquivos brutos. Retorna a lista de erros (vazia = OK)."""
+    erros: list[str] = []
+    manifest_path = RAW / "manifest.json"
+    if not manifest_path.exists():
+        return ["manifest.json ausente em data/raw/"]
+    try:
+        manifesto = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        return [f"manifest.json inválido: {exc}"]
+    for entrada in manifesto.get("arquivos", []):
+        nome = entrada.get("arquivo", "")
+        if nome not in OBRIGATORIOS:
+            erros.append(f"manifest.json: arquivo desconhecido: {nome}")
+            continue
+        if (RAW / nome).exists() and entrada.get("linhas") is not None:
+            df_tmp = carregar_csv(nome)
+            if len(df_tmp) != entrada["linhas"]:
+                erros.append(
+                    f"{nome}: manifesto diz {entrada['linhas']} linhas, arquivo tem {len(df_tmp)}"
+                )
+    fontes_usadas: set[str] = set()
+    for nome in OBRIGATORIOS:
+        try:
+            df = carregar_csv(nome)
+        except ErroValidacao as exc:
+            erros.append(str(exc))
+            continue
+        erros.extend(validar_colunas(nome, df))
+        erros.extend(validar_nulos(nome, df))
+        if "fonte_id" in df.columns:
+            fontes_usadas.update(str(v) for v in df["fonte_id"].to_list())
+        if nome == "comunicados_anuais.csv":
+            erros.extend(validar_comunicados_anuais(df))
+        if nome == "decisoes_sancionadoras.csv":
+            erros.extend(validar_decisoes(df))
+        if nome == "fontes.csv":
+            erros.extend(validar_fontes(df, fontes_usadas))
+    return erros

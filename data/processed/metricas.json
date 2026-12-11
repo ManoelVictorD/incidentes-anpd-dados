@@ -1,0 +1,148 @@
+{
+  "versao_dataset": "1.0.0",
+  "gerado_em": "2026-12-11",
+  "serie_anual": [
+    {
+      "ano": 2021,
+      "comunicados": 186,
+      "periodo": "ano fechado"
+    },
+    {
+      "ano": 2022,
+      "comunicados": 275,
+      "periodo": "ano fechado"
+    },
+    {
+      "ano": 2023,
+      "comunicados": 352,
+      "periodo": "ano fechado"
+    },
+    {
+      "ano": 2024,
+      "comunicados": 336,
+      "periodo": "ano fechado"
+    },
+    {
+      "ano": 2025,
+      "comunicados": 395,
+      "periodo": "ano fechado"
+    },
+    {
+      "ano": 2026,
+      "comunicados": 423,
+      "periodo": "jan-set"
+    }
+  ],
+  "total_anos_fechados_2021_2025": 1544,
+  "total_serie_com_parcial_2026": 1967,
+  "total_declarado_balanco_6_anos": 1964,
+  "divergencia_soma_vs_declarado": 3,
+  "crescimento_2021_2025_pct": 112.37,
+  "cagr_2021_2025_pct": 20.72,
+  "jan_set_2025": 321,
+  "jan_set_2026": 423,
+  "crescimento_jan_set_2026_pct": 31.78,
+  "comunicados_2026_parcial": 423,
+  "decisoes_total": 11,
+  "decisoes_publicas": 9,
+  "decisoes_privadas": 2,
+  "decisoes_com_sancao": 10,
+  "decisoes_arquivadas": 1,
+  "decisoes_nascidas_de_incidente": 7,
+  "multas_quantidade": 2,
+  "multas_total_brl": 153784071.33,
+  "maior_multa_brl": 153769671.33,
+  "menor_multa_brl": 14400.0,
+  "artigos_mais_sancionados": [
+    {
+      "artigo": "art. 48 (comunicar incidente)",
+      "decisoes": 6
+    },
+    {
+      "artigo": "art. 49 (segurança e boas práticas)",
+      "decisoes": 4
+    },
+    {
+      "artigo": "art. 38 (RIPD)",
+      "decisoes": 3
+    },
+    {
+      "artigo": "art. 5º do Regulamento de Fiscalização",
+      "decisoes": 3
+    },
+    {
+      "artigo": "art. 7º (base legal)",
+      "decisoes": 2
+    },
+    {
+      "artigo": "art. 41 / art. 23, III (encarregado)",
+      "decisoes": 3
+    }
+  ],
+  "decisoes_por_setor": [
+    {
+      "setor": "saúde",
+      "decisoes": 4
+    },
+    {
+      "setor": "telecomunicacoes",
+      "decisoes": 1
+    },
+    {
+      "setor": "previdência social",
+      "decisoes": 1
+    },
+    {
+      "setor": "administração municipal",
+      "decisoes": 1
+    },
+    {
+      "setor": "assistência social",
+      "decisoes": 1
+    },
+    {
+      "setor": "plataforma digital",
+      "decisoes": 1
+    },
+    {
+      "setor": "educação",
+      "decisoes": 1
+    },
+    {
+      "setor": "meio ambiente",
+      "decisoes": 1
+    }
+  ],
+  "decisoes_por_ano": [
+    {
+      "ano": "2023",
+      "decisoes": 4
+    },
+    {
+      "ano": "2024",
+      "decisoes": 5
+    },
+    {
+      "ano": "2026",
+      "decisoes": 2
+    }
+  ],
+  "medidas_preventivas_total": 6,
+  "requerimentos_2025_total": 12701,
+  "requerimentos_2026_jan_ago": 9548,
+  "tempo_medio_decisao_2024_dias": {
+    "valor_publicado": 609,
+    "fonte": "Futture.ai, 'LGPD, 5 anos de sanções' (18/11/2026) — tempo médio dos processos concluídos em 2024"
+  },
+  "fontes": [
+    "balanco6",
+    "rcm3",
+    "rcm1",
+    "futture-sancoes"
+  ],
+  "avisos": [
+    "2026 é PARCIAL (janeiro–setembro, 423 comunicados). O ano fechado ainda não foi publicado.",
+    "O número '971 comunicados em 2026' NÃO foi localizado em fonte pública e NÃO é usado nesta análise (ver data/raw/a_verificar.csv).",
+    "A soma da série (1.967) diverge em 3 comunicados do total declarado no Balanço (1.964). Divergência registrada, nunca ajustada."
+  ]
+}

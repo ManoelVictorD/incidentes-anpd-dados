@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Artefatos gerados (reconstruíveis a partir de data/raw/)
+data/processed/incidentes.duckdb
+
+# Sistema
+.DS_Store

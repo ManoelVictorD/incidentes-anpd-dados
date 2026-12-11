@@ -74,6 +74,10 @@ def validar_nulos(nome: str, df: pl.DataFrame) -> list[str]:
 
 def validar_comunicados_anuais(df: pl.DataFrame) -> list[str]:
     erros = []
+    if len(df) == 0:
+        # Frame vazio: min()/max() devolveriam None e o `None < 2021`
+        # abaixo lançaria TypeError (achado ao desenhar o alvo de fuzz A46).
+        return ["comunicados_anuais.csv: sem linhas"]
     anos = df["ano"].cast(pl.Int64, strict=False)
     if anos.is_null().any():
         erros.append("comunicados_anuais.csv: ano não-inteiro")
@@ -158,10 +162,19 @@ def validar_tudo() -> list[str]:
         erros.extend(validar_nulos(nome, df))
         if "fonte_id" in df.columns:
             fontes_usadas.update(str(v) for v in df["fonte_id"].to_list())
-        if nome == "comunicados_anuais.csv":
+        # Os validadores específicos indexam colunas diretamente: só rodam
+        # com o conjunto completo — a falta de coluna já foi reportada por
+        # validar_colunas acima, e chamar sem ela seria crash (KeyError) em
+        # vez de erro reportado (achado ao desenhar o alvo de fuzz A46).
+        if nome == "comunicados_anuais.csv" and {"ano", "comunicados", "periodo"} <= set(df.columns):
             erros.extend(validar_comunicados_anuais(df))
-        if nome == "decisoes_sancionadoras.csv":
+        if nome == "decisoes_sancionadoras.csv" and {
+            "data_decisao",
+            "tipo_agente",
+            "multa_brl",
+            "nasceu_de_incidente",
+        } <= set(df.columns):
             erros.extend(validar_decisoes(df))
-        if nome == "fontes.csv":
+        if nome == "fontes.csv" and {"fonte_id", "url"} <= set(df.columns):
             erros.extend(validar_fontes(df, fontes_usadas))
     return erros

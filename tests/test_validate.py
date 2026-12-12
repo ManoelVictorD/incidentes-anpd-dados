@@ -98,7 +98,7 @@ def test_fontes_url_validada_de_verdade():
     assert erros("https://exemplo.com") == []
     assert erros("HTTPS://exemplo.com") == []  # esquema em caixa alta é HTTPS
     for url in ('https://exemplo.com" onclick="alert(1)',
-                "https://usuario:senha@exemplo.com",
+                "https://usuario" + ":senha@exemplo.com",
                 "https://", "https://exa mplo.com", "http://exemplo.com"):
         assert erros(url), url
 

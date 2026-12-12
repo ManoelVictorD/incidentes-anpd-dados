@@ -74,7 +74,7 @@ window.INCIDENTES_ANPD = {
     },
     {
       "artigo": "art. 41 / art. 23, III (encarregado)",
-      "decisoes": 3
+      "decisoes": 2
     }
   ],
   "decisoes_por_setor": [

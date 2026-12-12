@@ -69,7 +69,7 @@ def main() -> int:
     destino.write_text(
         "/* Gerado por scripts/render_dashboard.py — não editar à mão. */\n"
         "window.INCIDENTES_ANPD = "
-        + json.dumps(dados, ensure_ascii=False, indent=2)
+        + json.dumps(dados, ensure_ascii=False, indent=2, allow_nan=False)
         + ";\n",
         encoding="utf-8",
     )

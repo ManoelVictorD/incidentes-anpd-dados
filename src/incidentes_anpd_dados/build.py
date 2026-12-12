@@ -63,11 +63,11 @@ def construir_duckdb(caminho: Path) -> None:
         con.execute(
             "CREATE OR REPLACE VIEW vw_sancoes_por_artigo AS "
             "SELECT 'art. 48' AS artigo, COUNT(*) AS decisoes FROM decisoes "
-            "WHERE sancao <> 'Arquivamento' AND infracoes LIKE '%48%' "
+            "WHERE sancao <> 'Arquivamento' AND regexp_matches(infracoes, 'arts?\\.[^;]*\\b48\\b') "
             "UNION ALL SELECT 'art. 49', COUNT(*) FROM decisoes "
-            "WHERE sancao <> 'Arquivamento' AND infracoes LIKE '%49%' "
+            "WHERE sancao <> 'Arquivamento' AND regexp_matches(infracoes, 'arts?\\.[^;]*\\b49\\b') "
             "UNION ALL SELECT 'art. 38', COUNT(*) FROM decisoes "
-            "WHERE sancao <> 'Arquivamento' AND infracoes LIKE '%38%' "
+            "WHERE sancao <> 'Arquivamento' AND regexp_matches(infracoes, 'arts?\\.[^;]*\\b38\\b') "
             "ORDER BY decisoes DESC"
         )
     finally:
@@ -102,4 +102,5 @@ def resumo_build(metricas: dict) -> str:
         },
         ensure_ascii=False,
         indent=2,
+        allow_nan=False,
     )

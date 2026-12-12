@@ -158,11 +158,12 @@ print("contra empresas privadas:", decisoes.filter(pl.col("tipo_agente") == "pri
 print("nascidas de incidente:", decisoes.filter(pl.col("nasceu_de_incidente") == "sim").height)
 multas = decisoes.filter(pl.col("multa_brl") > 0)
 print(f"multas: {multas.height} — total R$ {multas['multa_brl'].sum():,.2f}")
+from incidentes_anpd_dados.metrics import extrair_artigos
+
+com_sancao = decisoes.filter(pl.col("sancao") != "Arquivamento")
 for artigo in ["48", "49", "38"]:
-    n = decisoes.filter(
-        (pl.col("sancao") != "Arquivamento")
-        & pl.col("infracoes").str.contains(artigo, literal=True)
-    ).height
+    # Com contexto de "art./arts.": "art. 148" e "48 mil" não são art. 48.
+    n = sum(1 for v in com_sancao["infracoes"] if artigo in extrair_artigos(v))
     print(f"art. {artigo}: {n} decisões com sanção")
 """
         ),
@@ -196,7 +197,7 @@ print(json.dumps(
         "multas_total_brl", "medidas_preventivas_total",
         "requerimentos_2025_total", "requerimentos_2026_jan_ago",
     ]},
-    ensure_ascii=False, indent=2,
+    ensure_ascii=False, indent=2, allow_nan=False,
 ))
 """
         ),

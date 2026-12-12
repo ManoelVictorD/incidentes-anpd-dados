@@ -55,3 +55,36 @@ def test_avisos_registram_o_que_nao_se_afirma(metricas):
     assert "971" in texto
     assert "PARCIAL" in texto
     assert "1.967" in texto or "1967" in texto
+
+
+# --- Auditoria 12/12 (frente 3, grupo B): regressões de métricas ---
+
+def test_pct_base_zero_nao_explode():
+    from incidentes_anpd_dados.metrics import _pct
+
+    assert _pct(10, 0) is None
+    assert _pct(0, 0) is None
+    assert _pct(110, 100) == 10.0
+
+
+def test_extrair_artigos_com_contexto():
+    from incidentes_anpd_dados.metrics import extrair_artigos
+
+    assert "48" not in extrair_artigos("art. 148")
+    assert "48" not in extrair_artigos("art. 480")
+    assert "48" not in extrair_artigos("multa de 48 mil")
+    assert extrair_artigos("art. 41 e art. 23, III") == {"41", "23-III"}
+    assert extrair_artigos("arts. 37, 38 e 48; art. 5º do Regulamento") == {
+        "37", "38", "48", "5-regulamento"}
+
+
+def test_salvar_metricas_rejeita_inf_nan(tmp_path, monkeypatch):
+    import pytest
+
+    import incidentes_anpd_dados.metrics as metrics
+
+    monkeypatch.setattr(metrics, "PROCESSED", tmp_path)
+    with pytest.raises(ValueError):
+        metrics.salvar_metricas({"a": float("inf")})
+    with pytest.raises(ValueError):
+        metrics.salvar_metricas({"a": float("nan")})

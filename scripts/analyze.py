@@ -46,12 +46,12 @@ def agregacoes_duckdb() -> dict:
         ).fetchone()
         art48 = con.execute(
             "SELECT COUNT(*) FROM decisoes WHERE sancao <> 'Arquivamento' "
-            "AND infracoes LIKE '%48%'"
+            "AND regexp_matches(infracoes, 'arts?\\.[^;]*\\b48\\b')"
         ).fetchone()[0]
         return {
             "total_anos_fechados_2021_2025": int(total_fechados),
             "total_serie_com_parcial_2026": int(total_serie),
-            "crescimento_2021_2025_pct": round((c2025 / c2021 - 1) * 100, 2),
+            "crescimento_2021_2025_pct": round((c2025 / c2021 - 1) * 100, 2) if c2021 else None,
             "decisoes_total": int(decisoes),
             "decisoes_publicas": int(publicas),
             "multas_quantidade": int(multas[0]),
@@ -88,7 +88,7 @@ def main() -> int:
     sql = agregacoes_duckdb()
     pld = agregacoes_polars()
     divergentes = {k: (sql[k], pld[k]) for k in sql if sql[k] != pld[k]}
-    print(json.dumps({"duckdb": sql, "polars": pld}, ensure_ascii=False, indent=2))
+    print(json.dumps({"duckdb": sql, "polars": pld}, ensure_ascii=False, indent=2, allow_nan=False))
     if divergentes:
         print(f"ERRO: motores divergem em: {divergentes}", file=sys.stderr)
         return 1

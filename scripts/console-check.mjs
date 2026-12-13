@@ -25,13 +25,13 @@ function findChrome() {
 
 const port = 9333;
 const proc = spawn(findChrome(), [
-  "--headless=new", "--no-sandbox", "--disable-gpu",
+  "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--no-first-run", "--disable-dev-shm-usage", "--no-first-run",
   `--remote-debugging-port=${port}`, "about:blank",
 ], { stdio: "ignore" });
 
 try {
   let wsUrl = null;
-  for (let i = 0; i < 50 && !wsUrl; i += 1) {
+  for (let i = 0; i < 150 && !wsUrl; i += 1) {
     try {
       const r = await fetch(`http://127.0.0.1:${port}/json/list`);
       const j = await r.json();

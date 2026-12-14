@@ -105,3 +105,6 @@ e [THREAT-MODEL.md](THREAT-MODEL.md).
 ## Licença
 
 MIT — ver [LICENSE](LICENSE).
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).

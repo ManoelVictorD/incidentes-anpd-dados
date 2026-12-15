@@ -14,8 +14,9 @@ if (window.top !== window.self) { window.top.location = window.self.location; }
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
+  function num(v) { var n = Number(v); return Number.isFinite(n) ? n : 0; }
   function brl(v) {
     return "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
@@ -85,7 +86,7 @@ if (window.top !== window.self) { window.top.location = window.self.location; }
     });
     serie.forEach(function (r) {
       var cresc = crescimentoPorAno[r.ano];
-      html += "<tr><td>" + r.ano + "</td><td>" + fmt(r.comunicados) + "</td><td>" + esc(r.periodo) + "</td><td>" + cresc + "</td></tr>";
+      html += "<tr><td>" + num(r.ano) + "</td><td>" + fmt(r.comunicados) + "</td><td>" + esc(r.periodo) + "</td><td>" + cresc + "</td></tr>";
     });
     corpo.innerHTML = html;
   }

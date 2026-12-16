@@ -30,3 +30,15 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src/incidentes_anpd_dados"]
+
+[tool.coverage.report]
+fail_under = 74
+show_missing = true
+
+[tool.mutmut]
+source_paths = ["src/incidentes_anpd_dados/metrics.py"]
+pytest_add_cli_args_test_selection = ["tests/test_metrics.py"]
+

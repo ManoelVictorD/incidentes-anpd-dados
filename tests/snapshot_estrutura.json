@@ -1,0 +1,29 @@
+{
+ "ids": [
+  "versao",
+  "gerado",
+  "kpi-total",
+  "kpi-cresc",
+  "kpi-2026",
+  "kpi-janset",
+  "kpi-decisoes",
+  "kpi-multas",
+  "aba-incidentes",
+  "incluir-2026",
+  "ordenar",
+  "grafico-serie",
+  "tabela-serie",
+  "cagr",
+  "aba-sancoes",
+  "grafico-donut",
+  "grafico-artigos",
+  "filtro-tipo",
+  "filtro-incidente",
+  "tabela-decisoes",
+  "tabela-medidas",
+  "aba-requerimentos",
+  "tabela-requerimentos",
+  "aba-averificar",
+  "tabela-averificar"
+ ]
+}

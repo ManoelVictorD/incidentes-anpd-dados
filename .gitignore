@@ -12,3 +12,6 @@ data/processed/incidentes.duckdb
 
 # Sistema
 .DS_Store
+tools-axe/
+mutants/
+.coverage

@@ -62,3 +62,20 @@ def test_security_txt_existe():
     assert "Contact:" in txt
     assert "Expires:" in txt
     assert "github.com/ManoelVictorD/incidentes-anpd-dados" in txt
+
+
+def test_grade_kpi_seis_itens_alinhados():
+    # Regressao 16/12/2026 (AUD-02): 6 KPIs em grade auto-fit quebravam
+    # 5+1, com o sexto fora da grade. Grade fixa 3x2 (2 colunas no
+    # tablet/mobile) mantem todos alinhados.
+    from pathlib import Path as _P
+    css = (_P(__file__).resolve().parents[1] / "docs/styles.css").read_text(encoding="utf-8")
+    assert "grid-template-columns:repeat(3,1fr)" in css
+    assert "auto-fit" not in css.split(".kpis{")[1].split("}")[0]
+
+
+def test_percentuais_e_data_em_pt_br():
+    from pathlib import Path as _P
+    js = (_P(__file__).resolve().parents[1] / "docs/app.js").read_text(encoding="utf-8")
+    assert "function pct(" in js and "function dataBr(" in js
+    assert 'D.crescimento_2021_2025_pct + "%"' not in js

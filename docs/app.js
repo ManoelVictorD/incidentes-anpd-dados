@@ -21,17 +21,19 @@ if (window.top !== window.self) { window.top.location = window.self.location; }
     return "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   function fmt(n) { return Number(n).toLocaleString("pt-BR"); }
+  function pct(v) { return Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function dataBr(iso) { var p = String(iso).split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso; }
 
   /* ---------- KPIs ---------- */
   document.getElementById("kpi-total").textContent = fmt(D.total_anos_fechados_2021_2025);
-  document.getElementById("kpi-cresc").textContent = "+" + D.crescimento_2021_2025_pct + "%";
+  document.getElementById("kpi-cresc").textContent = "+" + pct(D.crescimento_2021_2025_pct) + "%";
   document.getElementById("kpi-2026").textContent = fmt(D.jan_set_2026);
-  document.getElementById("kpi-janset").textContent = "+" + D.crescimento_jan_set_2026_pct + "%";
+  document.getElementById("kpi-janset").textContent = "+" + pct(D.crescimento_jan_set_2026_pct) + "%";
   document.getElementById("kpi-decisoes").textContent = D.decisoes_total;
   document.getElementById("kpi-multas").textContent = brl(D.multas_total_brl);
-  document.getElementById("cagr").textContent = D.cagr_2021_2025_pct;
+  document.getElementById("cagr").textContent = pct(D.cagr_2021_2025_pct);
   document.getElementById("versao").textContent = "dataset v" + D.versao_dataset;
-  document.getElementById("gerado").textContent = "gerado em " + D.gerado_em;
+  document.getElementById("gerado").textContent = "gerado em " + dataBr(D.gerado_em);
 
   /* ---------- Abas ---------- */
   var tabs = document.querySelectorAll(".tab");

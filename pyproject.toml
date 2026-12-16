@@ -35,7 +35,7 @@ testpaths = ["tests"]
 source = ["src/incidentes_anpd_dados"]
 
 [tool.coverage.report]
-fail_under = 74
+fail_under = 77
 show_missing = true
 
 [tool.mutmut]

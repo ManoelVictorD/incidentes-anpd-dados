@@ -15,3 +15,5 @@ data/processed/incidentes.duckdb
 tools-axe/node_modules/
 mutants/
 .coverage
+
+.mypy_cache/

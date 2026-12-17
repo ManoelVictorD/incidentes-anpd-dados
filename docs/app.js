@@ -7,7 +7,14 @@ if (window.top !== window.self) { window.top.location = window.self.location; }
 (function () {
   "use strict";
   var D = window.INCIDENTES_ANPD;
-  if (!D) { return; }
+  if (!D) {
+    document.getElementById("carregando-inicial")?.remove();
+    var aviso = document.createElement("p");
+    aviso.setAttribute("role", "alert");
+    aviso.textContent = "Erro ao carregar os dados do dashboard. Recarregue a página; se persistir, os dados publicados estão indisponíveis.";
+    document.querySelector("main")?.prepend(aviso);
+    return;
+  }
 
   var ARDOSIA = "#111827", MAGENTA = "#BE185D", AZUL = "#0369A1",
       CINZA = "#6B7280", CLARO = "#E5E7EB";
@@ -175,4 +182,5 @@ if (window.top !== window.self) { window.top.location = window.self.location; }
   document.querySelector("#tabela-averificar tbody").innerHTML = D.a_verificar.map(function (v) {
     return "<tr><td>" + esc(v.item) + "</td><td>" + esc(v.alegacao) + "</td><td>" + esc(v.status) + "</td><td>" + esc(v.observacao) + "</td></tr>";
   }).join("");
+  document.getElementById("carregando-inicial")?.remove();
 })();

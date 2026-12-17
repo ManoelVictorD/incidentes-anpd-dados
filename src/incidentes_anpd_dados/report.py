@@ -115,7 +115,7 @@ def gerar_relatorio(metricas: dict) -> str:
         f"<td>{_brl(float(d['multa_brl'])) if float(d['multa_brl']) > 0 else '—'}</td></tr>"
         for d in linhas_decisoes
     )
-    linhas_medidas = "".join(
+    linhas_medidas_html = "".join(
         f"<tr><td>{_esc(m['alvo'])}</td><td>{_esc(m['data_medida'])}</td>"
         f"<td>{_esc(m['medida'])}</td></tr>"
         for m in linhas_medidas
@@ -168,7 +168,7 @@ def gerar_relatorio(metricas: dict) -> str:
 {grafico_artigos}
 </section>
 <section><h2>Medidas preventivas contra plataformas</h2>
-<table><thead><tr><th>Alvo</th><th>Data</th><th>Medida</th></tr></thead><tbody>{linhas_medidas}</tbody></table>
+<table><thead><tr><th>Alvo</th><th>Data</th><th>Medida</th></tr></thead><tbody>{linhas_medidas_html}</tbody></table>
 <p class="muted">Os processos de fundo dessas medidas seguem abertos. Três temas se repetem: IA treinada com dados de usuários, biometria e crianças e adolescentes.</p>
 </section>
 <section><h2>Requerimentos de titulares</h2>

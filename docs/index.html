@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div id="carregando-inicial" class="carregando-inicial" role="status" aria-busy="true"><span class="carregando-inicial-texto">Carregando…</span></div>
 <header>
   <div class="wrap">
     <p class="kicker">Dashboard · Análise de dados · LGPD</p>
@@ -49,7 +50,7 @@
     <div id="grafico-serie" class="grafico"></div>
     <p class="nota">* 2026 é parcial (janeiro a setembro). Fonte: ANPD, 3º Relatório de Ciclo de Monitoramento (12/2025) e Balanço ANPD 6 anos (05/11/2026).</p>
     <h3>Série completa</h3>
-    <table id="tabela-serie"><thead><tr><th>Ano</th><th>Comunicados</th><th>Período</th><th>Crescimento vs ano anterior</th></tr></thead><tbody></tbody></table>
+    <table id="tabela-serie" tabindex="0" aria-label="Comunicados por ano (tabela rolável)"><thead><tr><th>Ano</th><th>Comunicados</th><th>Período</th><th>Crescimento vs ano anterior</th></tr></thead><tbody></tbody></table>
     <div class="aviso">
       <h3>Leitura</h3>
       <p>Os comunicados mais que dobraram em quatro anos (CAGR de <strong id="cagr">—</strong>% ao ano, 2021–2025) e 2026 já superou o total de 2025 em apenas nove meses. Crescimento pode significar mais incidentes — ou mais detecção e mais comunicação. O dado não distingue as duas coisas, e o relatório diz isso com todas as letras.</p>

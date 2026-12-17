@@ -171,9 +171,9 @@ def calcular_metricas() -> dict:
             decisoes.filter(pl.col("nasceu_de_incidente") == "sim").height
         ),
         "multas_quantidade": int(multas.height),
-        "multas_total_brl": round(float(multas["multa_brl"].sum() or 0.0), 2),
-        "maior_multa_brl": round(float(multas["multa_brl"].max() or 0.0), 2),
-        "menor_multa_brl": round(float(multas["multa_brl"].min() or 0.0), 2),
+        "multas_total_brl": round(float(str(multas["multa_brl"].sum() or 0.0)), 2),
+        "maior_multa_brl": round(float(str(multas["multa_brl"].max() or 0.0)), 2),
+        "menor_multa_brl": round(float(str(multas["multa_brl"].min() or 0.0)), 2),
         "artigos_mais_sancionados": [
             {"artigo": k, "decisoes": v} for k, v in artigos.items()
         ],

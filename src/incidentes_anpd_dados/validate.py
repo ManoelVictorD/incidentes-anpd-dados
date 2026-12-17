@@ -98,7 +98,7 @@ def validar_comunicados_anuais(df: pl.DataFrame) -> list[str]:
     if anos.is_null().any():
         erros.append("comunicados_anuais.csv: ano não-inteiro")
     else:
-        if anos.min() < 2021 or anos.max() > 2026:
+        if int(str(anos.min() or 0)) < 2021 or int(str(anos.max() or 0)) > 2026:
             erros.append("comunicados_anuais.csv: ano fora de 2021–2026")
         if anos.is_duplicated().any():
             erros.append("comunicados_anuais.csv: ano duplicado")

@@ -1,14 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" lang="pt-BR" lang="pt-BR">
 <head>
     <link rel="icon" href="data:,">
     <link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://github.com; style-src 'self' 'unsafe-inline' https://github.com; script-src 'self' https://github.com; font-src 'self' data: https://github.com; connect-src 'self' https://github.com; base-uri 'self'; form-action 'self'">
 <meta name="description" content="Dashboard interativo: comunicados de incidente de segurança e decisões sancionadoras da ANPD (2021–2026). Dados públicos, reproduzíveis, com fontes citadas.">
 <title>Incidentes na ANPD — dashboard (2021–2026)</title>
 <link rel="stylesheet" href="styles.css">
+<style data-elevacao-a11y>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:title" content="Incidentes na ANPD — análise de dados (2021–2026)">
+<meta property="og:description" content="Incidentes na ANPD — análise de dados (2021–2026)">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
     <div id="carregando-inicial" class="carregando-inicial" role="status" aria-busy="true"><span class="carregando-inicial-texto">Carregando…</span></div>

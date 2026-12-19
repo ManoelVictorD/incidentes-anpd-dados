@@ -72,9 +72,13 @@ try {
     returnByValue: true,
   });
   const state = probe.result?.result?.value || "";
-  console.log(`console-check: ${String(state).replace(/[\r\n]+/g, " ")}`);
+  // Sem injecao de log (CodeQL js/log-injection #3, onda H3 19/12/2026):
+  // valor vindo da pagina tem CR/LF APAGADOS (replace /\n|\r/g por vazio,
+  // forma canonica reconhecida) como ultima operacao antes do log, alem
+  // de U+2028/U+2029; nenhuma quebra forja linha nova no log do CI.
+  console.log(`console-check: ${String(state).slice(0, 300).replace(/[\u2028\u2029]/g, "").replace(/\n|\r/g, "")}`);
   console.log(`console-check: ${msgs.length} mensagem(ns) no console`);
-  for (const m of msgs) console.log(`  ${m.slice(0, 300).replace(/[\r\n]+/g, " ")}`);
+  for (const m of msgs) console.log(`  ${String(m).slice(0, 300).replace(/[\u2028\u2029]/g, "").replace(/\n|\r/g, "")}`);
   ws.close();
   if (!state.startsWith(url) || msgs.length > 0) process.exit(1);
 } finally {

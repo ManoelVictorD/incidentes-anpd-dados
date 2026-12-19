@@ -42,3 +42,5 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 - Causa/correcao: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable) antes deste push; matriz CodeQL javascript-typescript+python no job codeql do ci.yml (category por linguagem, build-mode none, security-extended, sem autobuild).
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+- Correcao alerta novo 2026-12-19: js/log-injection em scripts/console-check.mjs sanitizado (quebras de linha removidas antes do log).

@@ -172,17 +172,17 @@ dependencies:
             - 'github/codeql-action@33d7b85da1a04171e211befe2c739303b9a4c066'
 # verificadas lendo o release.yml de cada ação no commit fixado:
     'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09':
-        ref: 'pinned'
+        ref: 'v5'
         commit: 'sha1-fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
         owner_id: 44036562
         repo_id: 197814629
     'anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56':
-        ref: 'pinned'
+        ref: 'v0.24.4'
         commit: 'sha1-dfcb83b97731532d72be422cbc51ee64adb6fd56'
         owner_id: 16208487
         repo_id: 399925381
     'actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8':
-        ref: 'pinned'
+        ref: 'v4.2.2'
         commit: 'sha1-4d101475d8b20a2381f78447822ac1eab6504dd8'
         owner_id: 44036562
         repo_id: 760702757

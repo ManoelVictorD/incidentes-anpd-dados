@@ -50,13 +50,13 @@ try {
     const m = JSON.parse(e.data);
     if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
     if (m.method === "Runtime.consoleAPICalled") {
-      msgs.push(`console.${m.params.type}: ${(m.params.args || []).map((a) => a.value ?? a.description ?? "").join(" ")}`);
+      msgs.push(`console.${m.params.type}: ${(m.params.args || []).map((a) => a.value ?? a.description ?? "").join(" ")}`.replace(/[\r\n]+/g, " "));
     }
     if (m.method === "Runtime.exceptionThrown") {
-      msgs.push(`exception: ${m.params.exceptionDetails?.exception?.description || m.params.exceptionDetails?.text || ""}`);
+      msgs.push(`exception: ${m.params.exceptionDetails?.exception?.description || m.params.exceptionDetails?.text || ""}`.replace(/[\r\n]+/g, " "));
     }
     if (m.method === "Log.entryAdded") {
-      msgs.push(`log.${m.params.entry.level}: ${m.params.entry.text}`);
+      msgs.push(`log.${m.params.entry.level}: ${m.params.entry.text}`.replace(/[\r\n]+/g, " "));
     }
   };
   const send = (method, params = {}) =>
@@ -72,10 +72,9 @@ try {
     returnByValue: true,
   });
   const state = probe.result?.result?.value || "";
-  const semQuebra = (v) => String(v).replace(/[\r\n\u2028\u2029]+/g, " ");
-  console.log(`console-check: ${semQuebra(state)}`);
+  console.log(`console-check: ${String(state).replace(/[\r\n]+/g, " ")}`);
   console.log(`console-check: ${msgs.length} mensagem(ns) no console`);
-  for (const m of msgs) console.log(`  ${semQuebra(m.slice(0, 300))}`);
+  for (const m of msgs) console.log(`  ${m.slice(0, 300).replace(/[\r\n]+/g, " ")}`);
   ws.close();
   if (!state.startsWith(url) || msgs.length > 0) process.exit(1);
 } finally {

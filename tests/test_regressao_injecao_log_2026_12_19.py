@@ -14,8 +14,10 @@ def test_regressao_injecao_log_console_check():
     codigo = (ROOT / "scripts" / "console-check.mjs").read_text(encoding="utf-8")
     # Origem: as tres entradas da pagina sao sanitizadas ao guardar.
     assert codigo.count("msgs.push(") == 3
-    assert codigo.count(".replace(/[\\r\\n]+/g") >= 5
-    # Log: estado e mensagens sanitizados inline, sem funcao auxiliar.
+    assert codigo.count(".replace(/[\\r\\n]+/g") >= 3
+    # Log (onda H3): CR/LF apagados na forma canonica /\\n|\\r/g por vazio,
+    # ultima operacao antes do log (alerta #3 fechado nessa forma).
+    assert codigo.count(r'.replace(/\n|\r/g, "")') >= 2
     assert "semQuebra" not in codigo
-    assert 'console.log(`console-check: ${String(state).replace(' in codigo
-    assert "m.slice(0, 300).replace(" in codigo
+    assert 'console.log(`console-check: ${String(state).slice(0, 300)' in codigo
+    assert "String(m).slice(0, 300)" in codigo

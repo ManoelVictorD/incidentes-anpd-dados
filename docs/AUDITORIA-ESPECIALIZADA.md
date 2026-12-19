@@ -50,3 +50,4 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 - Causa/correcao: alerta CodeQL #3 js/log-injection aberto no HEAD `bc32ab5` (analise no proprio HEAD): a sanitizacao anterior trocava CR/LF por espaco com classe de caracteres, forma nao reconhecida como sanitizadora. Agora CR/LF sao apagados com replace /\n|\r/g por vazio como ultima operacao antes do log (e U+2028/U+2029 removidos), sem supressao.
 - Verificacao: diff conferido arquivo a arquivo, sintaxe/teste local do arquivo alterado e CI no HEAD resultante acompanhado ate concluir; estado real do alerta conferido apos a analise CodeQL no novo HEAD (alerta de Scorecard, quando houver, e classe separada).
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+- Regressao nomeada atualizada para a forma canonica da correcao (teste afirmava o literal antigo); alerta confirmado fixed apos a analise no HEAD da correcao e CI acompanhado no HEAD final.

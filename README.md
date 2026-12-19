@@ -9,6 +9,10 @@ Análise em **DuckDB + Polars** dos avisos de incidente da ANPD (por ano) e das 
 - 📓 **Notebook:** [notebooks/analise-incidentes-anpd.ipynb](notebooks/analise-incidentes-anpd.ipynb)
 - 🗃️ **Dataset:** [data/raw/](data/raw/) (CSVs versionados + manifesto)
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## Em resumo
 
 | Indicador | Valor |

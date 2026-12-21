@@ -49,7 +49,10 @@ def extrair_artigos(infracoes: str) -> set[str]:
     for segmento in str(infracoes).split(";"):
         for m in _ARTIGO_RE.finditer(segmento):
             resto = segmento[m.end():]
-            while True:
+            # Teto de passos: cada item consome ao menos um dígito, logo
+            # nunca há mais itens que caracteres. O teto garante término
+            # mesmo com entrada patológica (sem laço infinito).
+            for _passo in range(len(segmento) + 2):
                 item = _ENUMERACAO_RE.match(resto)
                 if not item:
                     break

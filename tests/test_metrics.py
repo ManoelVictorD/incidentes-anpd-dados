@@ -88,3 +88,48 @@ def test_salvar_metricas_rejeita_inf_nan(tmp_path, monkeypatch):
         metrics.salvar_metricas({"a": float("inf")})
     with pytest.raises(ValueError):
         metrics.salvar_metricas({"a": float("nan")})
+
+
+# --- Frente H2 21/12: mutação — calcular_metricas nunca era chamada
+# pelos testes de mutação (454/545 mutantes sem teste, score 11,2%).
+# Conferência exata do dict inteiro contra o JSON publicado mata os
+# mutantes de cálculo; salvar confere bytes e caminho exatos.
+
+def test_calcular_metricas_reproduz_json_publicado(metricas):
+    from incidentes_anpd_dados.metrics import calcular_metricas
+
+    assert calcular_metricas() == metricas
+
+
+def test_salvar_metricas_bytes_e_caminho_exatos(tmp_path, monkeypatch):
+    import json
+
+    import incidentes_anpd_dados.metrics as metrics
+
+    monkeypatch.setattr(metrics, "PROCESSED", tmp_path / "sub")
+    caminho = metrics.salvar_metricas({"b": "ação", "a": 1})
+    assert caminho == tmp_path / "sub" / "metricas.json"
+    esperado = json.dumps(
+        {"b": "ação", "a": 1}, ensure_ascii=False, indent=2, allow_nan=False
+    ) + "\n"
+    assert caminho.read_text(encoding="utf-8") == esperado
+
+
+def test_pct_fronteiras_exatas():
+    from incidentes_anpd_dados.metrics import _pct
+
+    assert _pct(100, 100) == 0.0
+    assert _pct(50, 100) == -50.0
+    assert _pct(1, 3) == -66.67
+    assert _pct(2, 3) == -33.33
+
+
+def test_extrair_artigos_fronteiras():
+    from incidentes_anpd_dados.metrics import extrair_artigos
+
+    assert extrair_artigos("") == set()
+    assert extrair_artigos("sem artigo nenhum") == set()
+    assert extrair_artigos("art. 5") == {"5"}
+    assert extrair_artigos("art. 5º do Regulamento") == {"5-regulamento"}
+    assert extrair_artigos("art. 23, III e art. 41") == {"23-III", "41"}
+    assert extrair_artigos("arts. 37 e 38") == {"37", "38"}

@@ -51,3 +51,22 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 - Verificacao: diff conferido arquivo a arquivo, sintaxe/teste local do arquivo alterado e CI no HEAD resultante acompanhado ate concluir; estado real do alerta conferido apos a analise CodeQL no novo HEAD (alerta de Scorecard, quando houver, e classe separada).
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
 - Regressao nomeada atualizada para a forma canonica da correcao (teste afirmava o literal antigo); alerta confirmado fixed apos a analise no HEAD da correcao e CI acompanhado no HEAD final.
+
+## Auditoria especializada 2026-12-21 — link do relatório 404 nas Pages
+
+Detector F95 de asset/link ao vivo achou `../report/index.html` respondendo
+404 nas Pages: o artefato publicado é `docs/` e o relatório vivia só em
+`report/` na raiz. Correção: relatório publicado também em `docs/report/`
+(conteúdo idêntico, conferido por regressão) e link relativo
+`report/index.html`. Regressão:
+`tests/test_regressao_link_relatorio_pages_2026_12_21.py`.
+
+- AUD-01 design/personalidade: PASSA, folha de contato 2026-12-21 olhada, semelhança máxima 0,794 com chuvas-mg-dados, abaixo de 0,80, composição distinta no olho.
+- AUD-02 layout visual: PASSA, captura ao vivo 10 larguras sem overflow nem sobreposição; link quebrado corrigido e re-verificado.
+- AUD-03 UX/navegação: PASSA, foco de teclado e navegação conferidos na captura 2026-12-21.
+- AUD-04 acessibilidade/performance: PASSA, axe sem critical/serious nos 3 tamanhos, CLS dentro do orçamento na captura.
+- AUD-05 front-end/console: PASSA, console sem erro real na captura ao vivo.
+- AUD-06 back-end/segurança: PASSA, base mecânica 04:40 de 2026-12-21 sem falha neste repo.
+- AUD-07 full-stack/contratos: PASSA, base mecânica 04:40 de 2026-12-21 sem falha neste repo.
+- AUD-08 arsenal/referências: PASSA, elo referência-decisão-evidência em docs/DESIGN.md mantido.
+- AUD-09 cético independente: PASSA, re-verificação do link ao vivo após a correção na passada de 2026-12-21.

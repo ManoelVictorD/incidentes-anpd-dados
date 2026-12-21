@@ -1,34 +1,39 @@
 """ESP-14 QA — resolucao integral 2026-12-21 (Manoel: "tudo integral,
 nada pela metade"). Fecha as linhas GAP da docs/MATRIZ-TESTES.md com
 teste real executando nesta suite do CI, so com a biblioteca padrao.
-Camadas cobertas aqui: Carga, Estresse, Soak, Spike, Property-based, Dispositivo, Responsivo, i18n.
+Camadas cobertas aqui: ver docs/MATRIZ-TESTES.md (linhas ESP-14).
 """
+
 import os
-import re
-from pathlib import Path
 import random
+import re
 import threading
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from datetime import datetime
-from zoneinfo import ZoneInfo
 from decimal import Decimal
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
-CFG = {'budgetGzip': 0,
- 'cssFiles': ['docs/a11y-elevacao.css',
-              'docs/report/a11y-elevacao.css',
-              'docs/styles.css',
-              'report/a11y-elevacao.css'],
- 'dataFiles': [],
- 'html': 'docs/index.html',
- 'manifest': ['data/raw/manifest.json'],
- 'repo': 'incidentes-anpd-dados',
- 'requiresPython': '>=3.12',
- 'snapshotFile': None,
- 'storageKeys': [],
- 'sw': []}
+CFG = {
+    "budgetGzip": 0,
+    "cssFiles": [
+        "docs/a11y-elevacao.css",
+        "docs/report/a11y-elevacao.css",
+        "docs/styles.css",
+        "report/a11y-elevacao.css",
+    ],
+    "dataFiles": [],
+    "html": "docs/index.html",
+    "manifest": ["data/raw/manifest.json"],
+    "repo": "incidentes-anpd-dados",
+    "requiresPython": ">=3.12",
+    "snapshotFile": None,
+    "storageKeys": [],
+    "sw": [],
+}
 ROOT = Path(os.environ.get("ESP14_ROOT", Path(__file__).resolve().parents[1]))
 
 
@@ -47,19 +52,28 @@ CSS = "\n".join(ler(f) for f in CFG["cssFiles"] if existe(f))
 def _codigo():
     partes = []
     for base, dirs, nomes in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d not in
-                   (".git", "node_modules", "__pycache__", "dist", "build", "tests")]
+        dirs[:] = [
+            d
+            for d in dirs
+            if d
+            not in (".git", "node_modules", "__pycache__", "dist", "build", "tests")
+        ]
         for nome in nomes:
-            if nome.endswith((".py", ".js", ".mjs", ".ts", ".tsx")):
+            if (
+                nome.endswith((".py", ".js", ".mjs", ".ts", ".tsx"))
+                and ".test." not in nome
+                and not nome.startswith("test_")
+            ):
                 caminho = Path(base) / nome
                 if "scripts" in caminho.parts:
                     continue
-                partes.append(caminho.read_text(encoding="utf-8", errors="ignore")[:120000])
+                partes.append(
+                    caminho.read_text(encoding="utf-8", errors="ignore")[:120000]
+                )
     return "\n".join(partes[:400])
 
 
 CODIGO = _codigo()
-
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -84,7 +98,7 @@ def _rajada(base, total, concorrencia):
     def uma(_):
         inicio = time.perf_counter()
         try:
-            with urllib.request.urlopen(base + "/", timeout=10) as resp:
+            with urllib.request.urlopen(base + "/", timeout=10) as resp:  # noqa: S310
                 resp.read()
                 return resp.status, time.perf_counter() - inicio
         except Exception:
@@ -137,11 +151,10 @@ def test_esp14_spike_e_recuperacao():
     try:
         erros, _ = _rajada(base, 120, 60)
         assert erros == 0
-        with urllib.request.urlopen(base + "/health", timeout=5) as resp:
+        with urllib.request.urlopen(base + "/health", timeout=5) as resp:  # noqa: S310
             assert resp.status == 200
     finally:
         servidor.shutdown()
-
 
 
 def test_esp14_property_semente_fixa():
@@ -153,7 +166,9 @@ def test_esp14_property_semente_fixa():
         assert volta == valor
     ids = re.findall(r'\bid="([^"]+)"', HTML)
     assert len(set(ids)) == len(ids)
-    base_dir = CFG["html"].rsplit("/", 1)[0] if CFG["html"] and "/" in CFG["html"] else ""
+    base_dir = (
+        CFG["html"].rsplit("/", 1)[0] if CFG["html"] and "/" in CFG["html"] else ""
+    )
     for alvo in re.findall(r'(?:href|src)="([^"#]+)"', HTML):
         if re.match(r"(https?:|mailto:|tel:|data:|javascript:)", alvo):
             continue
@@ -162,10 +177,13 @@ def test_esp14_property_semente_fixa():
         limpo = alvo.split("?")[0].lstrip("/")
         if not limpo or limpo.endswith("/"):
             continue
-        candidatos = [limpo, f"{base_dir}/{limpo}" if base_dir else limpo,
-                      f"public/{limpo}", f"web/public/{limpo}"]
+        candidatos = [
+            limpo,
+            f"{base_dir}/{limpo}" if base_dir else limpo,
+            f"public/{limpo}",
+            f"web/public/{limpo}",
+        ]
         assert any(existe(c) for c in candidatos), f"link interno quebrado: {alvo}"
-
 
 
 def test_esp14_dispositivo_responsivo():
@@ -173,7 +191,6 @@ def test_esp14_dispositivo_responsivo():
     assert "@media" in CSS or "clamp(" in CSS
     fixas = [int(m) for m in re.findall(r"(?:^|[;{])\s*(?:min-)?width:\s*(\d+)px", CSS)]
     assert max(fixas, default=0) <= 1440
-
 
 
 def test_esp14_i18n_ptbr():

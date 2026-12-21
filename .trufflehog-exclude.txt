@@ -1,0 +1,12 @@
+# Exclusão cirúrgica do TruffleHog (baseline A42) — 21/12/2026.
+# O scan agendado de histórico completo (run 50791898314, schedule)
+# achou 1 URI placeholder com userinfo em fixture de teste
+# (host de exemplo exemplo.com, verified=0, unverified=1):
+# tests/test_validate.py (literal no commit 971051c, removido do HEAD
+# em d36eff5). Não é segredo real; reescrever o histórico público é
+# decisão nomeada do Manoel, nunca enfraquecer o detector.
+# Só este arquivo sai do TruffleHog; o Gitleaks segue cobrindo o
+# repositório inteiro (histórico completo, sem allowlist), e o HEAD
+# não tem mais o literal (regressão
+# tests/test_regressao_sem_uri_userinfo_literal_2026_12_21.py).
+tests/test_validate\.py

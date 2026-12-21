@@ -176,3 +176,18 @@ sem enfraquecer o detector, sem `--exclude-detectors` e sem
 de histórico público é decisão nomeada do Manoel — não reescrito aqui e
 A42/A12 **não** declarado conforme no schedule até run agendado verde
 posterior no HEAD vigente.
+
+Atualização 21/12/2026 (auditoria quíntupla, frente E3): o schedule de
+segunda (run `50791898314`, HEAD `c3df80d1`) reprovou de novo com
+**verified=0, unverified=1** — o mesmo placeholder histórico
+(`tests/test_validate.py`, literal em `971051c`, fora do HEAD desde
+`d36eff5`; host de exemplo, nenhum segredo ativo). Correção no padrão
+da frota (docs-responde, 20/12): exclusão cirúrgica só desse arquivo
+em `.trufflehog-exclude.txt` (`--exclude-paths`, `verified,unknown`
+segue bloqueante no restante, sem `--exclude-detectors`, sem
+continue-on-error), regressão nomeada
+`tests/test_regressao_sem_uri_userinfo_literal_2026_12_21.py` barrando
+o literal no HEAD e Gitleaks seguindo cobrindo o repositório inteiro
+sem allowlist. O residual continua sendo o histórico: apagá-lo exige
+reescrita de histórico público, decisão nomeada do Manoel; até lá o
+estado é a exclusão cirúrgica registrada, não conformidade por ressalva.

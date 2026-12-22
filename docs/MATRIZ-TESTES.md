@@ -14,7 +14,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
 | E2E/UI | evidência | navegador real no CI (console silencioso A39/E2E) |
 | Acessibilidade | evidência | axe-core 4.14.1 + jsdom 27.4.0 no job `axe-elevacao` do CI (`node scripts/axe-check.mjs`, 0 critical/serious) + a11y estática em tests/test_elevacao.py |
-| Visual/regressão | evidência | snapshot estrutural versionado (tests/snapshot_estrutura.json) conferido em tests/test_elevacao.py; screenshot de navegador segue GAP registrado abaixo |
+| Visual/regressão | evidência | step QA visual 3 viewports + console zero + estados (1440/768/390) no job axe-elevacao de .github/workflows/ci.yml (check axe + escape XSS (elevação) success no HEAD conferido em 2026-12-22) roda scripts/visual-qa-check.mjs, que compara o screenshot por pixel com tests/visual-baselines/desktop.png, tablet.png e mobile.png, teto de diff de 6% no script; snapshot estrutural versionado segue como complemento |
 | Performance | evidência | orçamento de bytes do dashboard (≤24729) em tests/test_elevacao.py (ratchet +15% sobre o medido) |
 | Carga | evidência | teste novo ESP-14 2026-12-21 em tests/test_esp14_qa.py rodando no CI: carga sustentada local com p95 e erro medidos sobre o artefato servido localmente |
 | Estresse | evidência | teste novo ESP-14 2026-12-21 em tests/test_esp14_qa.py rodando no CI: estresse além da carga esperada sem erro 5xx sobre o artefato servido localmente |
@@ -59,8 +59,7 @@ GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-21; ver seção abai
   conferida em tests/test_elevacao.py — CI falha quando vence.
 - innerHTML: ocorrências confirmadas com `esc()` em todo dado interpolado;
   prova executável de payload no job axe; guarda estática na suíte.
-- Restante honesto: screenshot visual de navegador, pentest, dispositivo,
-  responsivo, i18n e demais GAPs da tabela seguem abertos com dono/prazo.
+- Restante honesto atualizado em 2026-12-22 (frente C1 visual): o texto anterior contradizia a tabela. Screenshot de navegador tem gate pixel real citado na linha Visual/regressão. Pentest, dispositivo, responsivo e i18n constam como evidência nas linhas próprias, sem GAP aberto nesta matriz.
 
 ## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
 

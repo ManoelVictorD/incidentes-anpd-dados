@@ -53,3 +53,36 @@ code{background:#F3F4F6;padding:.1rem .35rem;border-radius:4px}
 .carregando-inicial::before{content:"";width:1.25rem;height:1.25rem;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;animation:carregando-girar .8s linear infinite}
 @keyframes carregando-girar{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.carregando-inicial::before{animation:none}}
+
+/* Cores forcadas (ESP-16, 2026-12-23): a aba ativa e o aviso em destaque se distinguem por contorno e borda, nao so pela cor.
+   A paleta autoral sai e entram cores do sistema; estado e foco
+   nunca dependem so de cor ou sombra, e o ajuste de cor forcada
+   nunca e desligado. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; text-decoration: underline; }
+  button, [role="button"] { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, [aria-disabled="true"] { color: GrayText;
+    border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  [aria-selected="true"], [aria-pressed="true"], [aria-current] {
+    outline: 2px solid Highlight; outline-offset: 1px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 2px solid Highlight; }
+  ::selection { background: Highlight; color: HighlightText; }
+  mark { background: Highlight; color: HighlightText; }
+  .tab, .aba { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; }
+  .tab.ativa, .aba.ativa { background: Highlight; color: HighlightText;
+    border: 2px solid Highlight; }
+  .aviso { border: 1px solid CanvasText; box-shadow: none; }
+  .aviso.destaque { border: 2px solid Highlight; }
+  .carregando-inicial { border: 1px dashed CanvasText; }
+  table, th, td { border-color: CanvasText; }
+  canvas, svg { border: 1px solid CanvasText; color: CanvasText; }
+}

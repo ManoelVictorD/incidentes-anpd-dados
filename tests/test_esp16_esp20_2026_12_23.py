@@ -7,7 +7,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 
 def test_forced_colors_esp16():
-    css = (RAIZ / "docs/styles.css").read_text(encoding="utf-8")
+    css = (RAIZ / "docs/a11y-elevacao.css").read_text(encoding="utf-8")
     assert "@media (forced-colors: active)" in css
     bloco = css.split("@media (forced-colors: active)", 1)[1]
     for cor in ("Canvas", "CanvasText", "Highlight", "HighlightText",

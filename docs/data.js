@@ -130,10 +130,10 @@ window.INCIDENTES_ANPD = {
   "requerimentos_2026_jan_ago": 9548,
   "tempo_medio_decisao_2024_dias": {
     "valor_publicado": 609,
-    "fonte": "Futture.ai, 'LGPD, 5 anos de sanções' (18/11/2026) — tempo médio dos processos concluídos em 2024"
+    "fonte": "Futture.ai, 'LGPD, 5 anos de sanções' (18/11/2026), tempo médio dos processos concluídos em 2024"
   },
   "avisos": [
-    "2026 é PARCIAL (janeiro–setembro, 423 comunicados). O ano fechado ainda não foi publicado.",
+    "2026 é PARCIAL (janeiro a setembro, 423 comunicados). O ano fechado ainda não foi publicado.",
     "O número '971 comunicados em 2026' NÃO foi localizado em fonte pública e NÃO é usado nesta análise (ver data/raw/a_verificar.csv).",
     "A soma da série (1.967) diverge em 3 comunicados do total declarado no Balanço (1.964). Divergência registrada, nunca ajustada."
   ],
@@ -201,7 +201,7 @@ window.INCIDENTES_ANPD = {
       "multa_brl": "0.00",
       "nasceu_de_incidente": "sim",
       "fonte_id": "futture-sancoes",
-      "observacao": "Órgão público não pode ser multado (art. 52, § 3º) — a sanção mais dura disponível é a publicização."
+      "observacao": "Órgão público não pode ser multado (art. 52, § 3º), a sanção mais dura disponível é a publicização."
     },
     {
       "agente": "Secretaria de Educação do DF",
@@ -289,7 +289,7 @@ window.INCIDENTES_ANPD = {
       "medida": "Suspensão cautelar do treino de IA generativa com dados de usuários",
       "detalhe": "Multa diária de R$ 50 mil; levantada em agosto de 2024 após plano com notificação, opt-out e exclusão de menores de 18 anos.",
       "fonte_id": "futture-sancoes",
-      "observacao": "Medida preventiva — processo de fundo segue aberto."
+      "observacao": "Medida preventiva, processo de fundo segue aberto."
     },
     {
       "alvo": "X Corp.",
@@ -297,7 +297,7 @@ window.INCIDENTES_ANPD = {
       "medida": "Suspender o treino de IA com dados de menores",
       "detalhe": "Apresentar teste de legítimo interesse e RIPD.",
       "fonte_id": "futture-sancoes",
-      "observacao": "Medida preventiva — processo de fundo segue aberto."
+      "observacao": "Medida preventiva, processo de fundo segue aberto."
     },
     {
       "alvo": "Tools for Humanity (World)",
@@ -305,7 +305,7 @@ window.INCIDENTES_ANPD = {
       "medida": "Suspender a compensação financeira pela coleta de íris",
       "detalhe": "Recurso negado em fevereiro de 2025.",
       "fonte_id": "futture-sancoes",
-      "observacao": "Medida preventiva — processo de fundo segue aberto."
+      "observacao": "Medida preventiva, processo de fundo segue aberto."
     },
     {
       "alvo": "WhatsApp",
@@ -313,7 +313,7 @@ window.INCIDENTES_ANPD = {
       "medida": "Auditoria externa independente sobre o compartilhamento de dados com a Meta",
       "detalhe": "",
       "fonte_id": "futture-sancoes",
-      "observacao": "Medida preventiva — processo de fundo segue aberto."
+      "observacao": "Medida preventiva, processo de fundo segue aberto."
     },
     {
       "alvo": "X (Grok)",
@@ -321,7 +321,7 @@ window.INCIDENTES_ANPD = {
       "medida": "Medida preventiva contra deepfakes sexualizados",
       "detalhe": "Ação conjunta com MPF e Senacon.",
       "fonte_id": "futture-sancoes",
-      "observacao": "Medida preventiva — processo de fundo segue aberto."
+      "observacao": "Medida preventiva, processo de fundo segue aberto."
     },
     {
       "alvo": "Discord",
@@ -329,7 +329,7 @@ window.INCIDENTES_ANPD = {
       "medida": "Suspender as transmissões ao vivo no Brasil em 3 dias úteis",
       "detalhe": "Com base no ECA Digital.",
       "fonte_id": "futture-sancoes",
-      "observacao": "Medida preventiva — processo de fundo segue aberto."
+      "observacao": "Medida preventiva, processo de fundo segue aberto."
     }
   ],
   "a_verificar": [
@@ -345,18 +345,18 @@ window.INCIDENTES_ANPD = {
       "alegacao": "Total de comunicados em 2026 (ano fechado)",
       "status": "a verificar",
       "fonte_consultada": "Balanço ANPD 6 anos (05/11/2026)",
-      "observacao": "Aguardar publicação da ANPD (Relatório de Gestão 2026 ou novo balanço). O projeto usa o parcial jan–set (423) e o marca como parcial."
+      "observacao": "Aguardar publicação da ANPD (Relatório de Gestão 2026 ou novo balanço). O projeto usa o parcial jan a set (423) e o marca como parcial."
     },
     {
       "item": "serie-mensal-2026",
       "alegacao": "Série mensal de comunicados em 2026",
       "status": "a verificar",
       "fonte_consultada": "Balanço ANPD 6 anos; 3º RCM",
-      "observacao": "A ANPD não publicou a abertura mensal de 2026. Não inventar meses: a análise por mês fica limitada ao que existe (parcial jan–set agregado)."
+      "observacao": "A ANPD não publicou a abertura mensal de 2026. Não inventar meses: a análise por mês fica limitada ao que existe (parcial jan a set agregado)."
     },
     {
       "item": "comunicados-por-setor",
-      "alegacao": "Comunicados por setor (2021–2026)",
+      "alegacao": "Comunicados por setor (2021 a 2026)",
       "status": "a verificar",
       "fonte_consultada": "3º RCM; Futture (18/11/2026)",
       "observacao": "Publicado só em forma qualitativa: a saúde aparece entre os setores que mais comunicam; bancos/financeiras, serviços, agregadores de dados, varejo e telecom lideram as RECLAMAÇÕES de titulares (não os incidentes). Não há série por setor com valores."
@@ -366,14 +366,14 @@ window.INCIDENTES_ANPD = {
       "alegacao": "Comunicados por tipo de incidente com valores anuais",
       "status": "a verificar",
       "fonte_consultada": "3º RCM; Futture (18/11/2026)",
-      "observacao": "Publicado só em forma qualitativa: ransomware e exploração de vulnerabilidades lideram a série 2021–2025; no ciclo 2023–2025 a engenharia social passou à frente. Sem valores por tipo."
+      "observacao": "Publicado só em forma qualitativa: ransomware e exploração de vulnerabilidades lideram a série 2021 a 2025; no ciclo 2023 a 2025 a engenharia social passou à frente. Sem valores por tipo."
     },
     {
       "item": "divergencia-2022",
       "alegacao": "Comunicados em 2022: 275 ou 287?",
       "status": "divergência registrada",
       "fonte_consultada": "3º RCM (275) vs 1º RCM (2023) e Tecflow 30/08/2023 (287)",
-      "observacao": "A série canônica deste projeto usa 275 (3º RCM, revisão mais recente da própria ANPD). A variante 287 é registrada aqui e testada — a divergência é de 12 comunicados (+4,4%)."
+      "observacao": "A série canônica deste projeto usa 275 (3º RCM, revisão mais recente da própria ANPD). A variante 287 é registrada aqui e testada, a divergência é de 12 comunicados (+4,4%)."
     },
     {
       "item": "divergencia-2024",

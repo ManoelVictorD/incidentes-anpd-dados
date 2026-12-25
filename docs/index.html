@@ -6,11 +6,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="description" content="Dashboard interativo: comunicados de incidente de segurança e decisões sancionadoras da ANPD (2021–2026). Dados públicos, reproduzíveis, com fontes citadas.">
-<title>Incidentes na ANPD — dashboard (2021–2026)</title>
+<meta name="description" content="Dashboard interativo: comunicados de incidente de segurança e decisões sancionadoras da ANPD (2021 a 2026). Dados públicos, reproduzíveis, com fontes citadas.">
+<title>Incidentes na ANPD: dashboard (2021 a 2026)</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="a11y-elevacao.css">
-<meta property="og:title" content="Incidentes na ANPD — análise de dados (2021–2026)">
+<meta property="og:title" content="Incidentes na ANPD: análise de dados (2021 a 2026)">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="a11y-elevacao.css">
@@ -23,18 +23,18 @@
   <div class="wrap">
     <p class="kicker">Dashboard · Análise de dados · LGPD</p>
     <h1>Incidentes na <span>ANPD</span></h1>
-    <p class="sub">Comunicados de incidente de segurança e decisões sancionadoras da Autoridade Nacional de Proteção de Dados — de 2021 a setembro de 2026. Tudo com fonte pública citada e metodologia aberta.</p>
+    <p class="sub">Comunicados de incidente de segurança e decisões sancionadoras da Autoridade Nacional de Proteção de Dados, de 2021 a setembro de 2026. Tudo com fonte pública citada e metodologia aberta.</p>
     <p class="meta"><span id="versao">dataset v1.0.0</span> · <span id="gerado">gerado em 2026-12-11</span> · <a href="https://github.com/ManoelVictorD/incidentes-anpd-dados">código e dados no GitHub</a></p>
   </div>
 </header>
 <main class="wrap" id="conteudo">
   <section class="kpis" aria-label="Indicadores principais">
-    <div class="kpi"><div class="n" id="kpi-total">—</div><div class="l">comunicados em anos fechados (2021–2025)</div></div>
-    <div class="kpi azul"><div class="n" id="kpi-cresc">—</div><div class="l">crescimento 2021 → 2025</div></div>
-    <div class="kpi"><div class="n" id="kpi-2026">—</div><div class="l">comunicados em 2026 (jan–set, parcial)</div></div>
-    <div class="kpi azul"><div class="n" id="kpi-janset">—</div><div class="l">jan–set 2026 vs jan–set 2025</div></div>
-    <div class="kpi"><div class="n" id="kpi-decisoes">—</div><div class="l">processos sancionadores decididos</div></div>
-    <div class="kpi azul"><div class="n" id="kpi-multas">—</div><div class="l">em multas aplicadas (2 multas)</div></div>
+    <div class="kpi"><div class="n" id="kpi-total">-</div><div class="l">comunicados em anos fechados (2021 a 2025)</div></div>
+    <div class="kpi azul"><div class="n" id="kpi-cresc">-</div><div class="l">crescimento 2021 → 2025</div></div>
+    <div class="kpi"><div class="n" id="kpi-2026">-</div><div class="l">comunicados em 2026 (jan a set, parcial)</div></div>
+    <div class="kpi azul"><div class="n" id="kpi-janset">-</div><div class="l">jan a set 2026 vs jan a set 2025</div></div>
+    <div class="kpi"><div class="n" id="kpi-decisoes">-</div><div class="l">processos sancionadores decididos</div></div>
+    <div class="kpi azul"><div class="n" id="kpi-multas">-</div><div class="l">em multas aplicadas (2 multas)</div></div>
   </section>
 
   <nav class="tabs" aria-label="Seções do dashboard">
@@ -47,7 +47,7 @@
   <section id="aba-incidentes" class="aba ativa">
     <h2>Comunicados de incidente por ano</h2>
     <div class="controles">
-      <label><input type="checkbox" id="incluir-2026" checked> Incluir 2026 (parcial, jan–set)</label>
+      <label><input type="checkbox" id="incluir-2026" checked> Incluir 2026 (parcial, jan a set)</label>
       <label for="ordenar">Ordenar por:</label>
       <select id="ordenar">
         <option value="ano">ano (cronológico)</option>
@@ -60,7 +60,7 @@
     <table id="tabela-serie" tabindex="0" aria-label="Comunicados por ano (tabela rolável)"><thead><tr><th>Ano</th><th>Comunicados</th><th>Período</th><th>Crescimento vs ano anterior</th></tr></thead><tbody></tbody></table>
     <div class="aviso">
       <h3>Leitura</h3>
-      <p>Os comunicados mais que dobraram em quatro anos (CAGR de <strong id="cagr">—</strong>% ao ano, 2021–2025) e 2026 já superou o total de 2025 em apenas nove meses. Crescimento pode significar mais incidentes — ou mais detecção e mais comunicação. O dado não distingue as duas coisas, e o relatório diz isso com todas as letras.</p>
+      <p>Os comunicados mais que dobraram em quatro anos (CAGR de <strong id="cagr">-</strong>% ao ano, 2021 a 2025) e 2026 já superou o total de 2025 em apenas nove meses. Crescimento pode significar mais incidentes, ou mais detecção e mais comunicação. O dado não distingue as duas coisas, e o relatório diz isso com todas as letras.</p>
     </div>
   </section>
 
@@ -99,7 +99,7 @@
 
   <section id="aba-averificar" class="aba">
     <h2>O que ainda não dá para afirmar</h2>
-    <p>Estes números circulam ou foram alegados, mas <strong>não têm fonte pública verificável</strong> — por isso não entram em nenhum gráfico deste dashboard. Quando a ANPD publicar, o dataset é atualizado e a versão muda.</p>
+    <p>Estes números circulam ou foram alegados, mas <strong>não têm fonte pública verificável</strong>, por isso não entram em nenhum gráfico deste dashboard. Quando a ANPD publicar, o dataset é atualizado e a versão muda.</p>
     <div class="aviso destaque">
       <h3>971 comunicados em 2026? Não verificado.</h3>
       <p>O número "971 avisos de incidente em 2026" não foi localizado em nenhuma fonte pública até 11/12/2026. O parcial verificado é <strong>423 (janeiro a setembro de 2026)</strong>. Não usamos 971 como fato em lugar nenhum deste projeto.</p>
@@ -110,11 +110,11 @@
   <section class="links">
     <h2>Para ir além</h2>
     <ul>
-      <li><a href="report/index.html">Relatório completo em HTML</a> — a análise escrita, com os mesmos números.</li>
-      <li><a href="metodologia.html">Metodologia</a> — como os dados foram coletados, validados e calculados.</li>
-      <li><a href="fontes.html">Fontes</a> — todas as fontes, com URL e data de acesso.</li>
-      <li><a href="https://github.com/ManoelVictorD/incidentes-anpd-dados/blob/main/notebooks/analise-incidentes-anpd.ipynb">Notebook Jupyter</a> — a análise executável, do zero.</li>
-      <li><a href="https://github.com/ManoelVictorD/incidentes-anpd-dados">Repositório</a> — dados brutos versionados em <code>data/raw/</code>.</li>
+      <li><a href="report/index.html">Relatório completo em HTML</a>, a análise escrita, com os mesmos números.</li>
+      <li><a href="metodologia.html">Metodologia</a>, como os dados foram coletados, validados e calculados.</li>
+      <li><a href="fontes.html">Fontes</a>, todas as fontes, com URL e data de acesso.</li>
+      <li><a href="https://github.com/ManoelVictorD/incidentes-anpd-dados/blob/main/notebooks/analise-incidentes-anpd.ipynb">Notebook Jupyter</a>, a análise executável, do zero.</li>
+      <li><a href="https://github.com/ManoelVictorD/incidentes-anpd-dados">Repositório</a>, dados brutos versionados em <code>data/raw/</code>.</li>
     </ul>
   </section>
 </main>

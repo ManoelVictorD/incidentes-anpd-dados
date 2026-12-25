@@ -70,7 +70,7 @@ if (window.top !== window.self) { window.top.location = window.self.location; }
       var x = ml + slot * idx + (slot - bw) / 2, y = mt + ph - h;
       var parcial = item.periodo === "jan-set";
       out.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="' + (parcial ? MAGENTA : AZUL) + '">'
-        + '<title>' + item.comunicados + ' comunicados em ' + item.ano + (parcial ? ' (parcial jan–set)' : '') + '</title></rect>'
+        + '<title>' + item.comunicados + ' comunicados em ' + item.ano + (parcial ? ' (parcial jan a set)' : '') + '</title></rect>'
         + '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + ARDOSIA + '">' + item.comunicados + '</text>'
         + '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (mt + ph + 20) + '" text-anchor="middle" font-size="12" fill="' + ARDOSIA + '">' + item.ano + (parcial ? '*' : '') + '</text>');
     });
@@ -91,7 +91,7 @@ if (window.top !== window.self) { window.top.location = window.self.location; }
     var cronologica = D.serie_anual.filter(function (r) { return incluir || r.ano !== 2026; });
     var crescimentoPorAno = {};
     cronologica.forEach(function (r, idx) {
-      crescimentoPorAno[r.ano] = idx === 0 ? "—" : "+" + ((r.comunicados / cronologica[idx - 1].comunicados - 1) * 100).toFixed(2).replace(".", ",") + "%";
+      crescimentoPorAno[r.ano] = idx === 0 ? "-" : "+" + ((r.comunicados / cronologica[idx - 1].comunicados - 1) * 100).toFixed(2).replace(".", ",") + "%";
     });
     serie.forEach(function (r) {
       var cresc = crescimentoPorAno[r.ano];
@@ -125,7 +125,7 @@ if (window.top !== window.self) { window.top.location = window.self.location; }
     partes.forEach(function (p, i) {
       var y = cy - 24 + i * 24, lx = cx + r + 24;
       out.push('<rect x="' + lx + '" y="' + (y - 9) + '" width="12" height="12" rx="3" fill="' + p[2] + '"/>'
-        + '<text x="' + (lx + 18) + '" y="' + (y + 2) + '" font-size="12" fill="' + ARDOSIA + '">' + esc(p[0]) + ' — ' + p[1] + '</text>');
+        + '<text x="' + (lx + 18) + '" y="' + (y + 2) + '" font-size="12" fill="' + ARDOSIA + '">' + esc(p[0]) + ', ' + p[1] + '</text>');
     });
     out.push('</svg>');
     return out.join("");
@@ -163,7 +163,7 @@ if (window.top !== window.self) { window.top.location = window.self.location; }
     }).forEach(function (d) {
       html += "<tr><td>" + esc(d.agente) + "</td><td>" + esc(d.data_decisao) + "</td><td>" + esc(d.tipo_agente) + "</td>"
         + "<td>" + esc(d.infracoes) + "</td><td>" + esc(d.sancao) + "</td><td>"
-        + (parseFloat(d.multa_brl) > 0 ? brl(d.multa_brl) : "—") + "</td></tr>";
+        + (parseFloat(d.multa_brl) > 0 ? brl(d.multa_brl) : "-") + "</td></tr>";
     });
     corpo.innerHTML = html || '<tr><td colspan="6">Nenhuma decisão com esses filtros.</td></tr>';
   }

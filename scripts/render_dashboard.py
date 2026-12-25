@@ -27,7 +27,7 @@ def _ler_csv(nome: str) -> list[dict]:
 def main() -> int:
     metricas_path = REPO_ROOT / "data" / "processed" / "metricas.json"
     if not metricas_path.exists():
-        print("ERRO: metricas.json não existe — rode build_dataset.py antes.", file=sys.stderr)
+        print("ERRO: metricas.json não existe, rode build_dataset.py antes.", file=sys.stderr)
         return 1
     metricas = json.loads(metricas_path.read_text(encoding="utf-8"))
     dados = {
@@ -67,7 +67,7 @@ def main() -> int:
     DOCS.mkdir(parents=True, exist_ok=True)
     destino = DOCS / "data.js"
     destino.write_text(
-        "/* Gerado por scripts/render_dashboard.py — não editar à mão. */\n"
+        "/* Gerado por scripts/render_dashboard.py, não editar à mão. */\n"
         "window.INCIDENTES_ANPD = "
         + json.dumps(dados, ensure_ascii=False, indent=2, allow_nan=False)
         + ";\n",

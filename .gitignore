@@ -17,3 +17,8 @@ mutants/
 .coverage
 
 .mypy_cache/
+
+# Ambiente local nunca versionado; so o exemplo sem valor real.
+.env
+.env.*
+!.env.example

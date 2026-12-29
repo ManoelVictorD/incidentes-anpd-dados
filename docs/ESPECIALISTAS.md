@@ -96,3 +96,28 @@ fundamentado). Destino de navegação comandado por entrada não existe
 workflows de dados deste repo (ESP-12), encarregado no PRIVACY.md
 fundamentado no conjunto público sem dado pessoal (ESP-13) e lista de
 verificação dos totais publicados em teste executável (ESP-14).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+- ESP-15: N/A. As páginas do painel, de fontes, de metodologia e do
+  relatório foram varridas atrás de img, picture e fundo raster e não
+  têm imagem de conteúdo; os gráficos nascem de dados e vetor. A
+  captura da interface está no README, fora da página, então não há
+  onde aplicar srcset e sizes.
+- ESP-16: PASSA. Cada página já carrega título próprio e distinto:
+  dashboard, fontes, metodologia e relatório se anunciam de forma
+  diferente na aba.
+- ESP-17: PASSA. A espera de fontes da QA visual e a recusa de
+  validação do fuzz, antes engolidas, agora declaram no lugar por que
+  seguir é o comportamento certo; idem o arquivo ilegível do
+  check-links.
+- ESP-18: PASSA. .env.example novo com CHROME_PATH, ESP14_ROOT e CI,
+  sem valor real, e .gitignore barrando .env e variantes com exceção
+  só para o exemplo.
+- ESP-19: PASSA conferido no ci.yml: job restrito a pull_request,
+  fail-on-severity high e action por SHA completo.
+- ESP-20: PASSA. O docs/SLO.md recebeu o critério de chamado deste
+  painel, amarrado a número público errado sobre decisão da ANPD.
+- ESP-21: N/A. Não existe treino nem inferência: o painel publica dado
+  oficial tratado por validação determinística, e a menção a LLM no
+  validador é regra de recusa de conteúdo, não modelo em serviço.

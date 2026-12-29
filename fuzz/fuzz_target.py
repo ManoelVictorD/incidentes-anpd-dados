@@ -54,6 +54,8 @@ def TestOneInput(data: bytes) -> None:
         if {"fonte_id", "url"} <= cols:
             validar_fontes(df, set(df["fonte_id"].to_list()))
     except ErroValidacao:
+        # ESP-17: recusa de validação é o resultado esperado do fuzz;
+        # qualquer outra exceção continua derrubando o alvo.
         pass
 
 

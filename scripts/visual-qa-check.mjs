@@ -158,7 +158,7 @@ try {
     await page.clock.setFixedTime(new Date("2026-12-17T12:00:00-03:00"));
     await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
     await page.waitForTimeout(700);
-    await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
+    await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => { /* ESP-17: fonte que não assenta não invalida a captura; o conteúdo montado é conferido logo abaixo. */ });
 
     const montado = await page.evaluate(() => !document.getElementById("carregando-inicial"));
     conferir(montado, `${viewport.nome}: carregando some após a interface montar`);
